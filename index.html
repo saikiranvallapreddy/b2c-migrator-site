@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>B2C Migrator | Titan Tech Consulting</title>
-<meta name="description" content="Move from Azure AD B2C to Microsoft Entra without password resets. Policy analyzer, requirements planner, bulk migration and just-in-time passwords, in your own Azure.">
+<meta name="description" content="Move from Azure AD B2C to Microsoft External Entra without password resets. Policy analyzer, requirements planner, bulk migration and just-in-time passwords, in your own Azure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
@@ -53,7 +53,7 @@
   <div>
     <div class="lockup"><svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#3b5bdb"/><rect x="1" y="1" width="38" height="19" rx="10" fill="#fff" opacity=".07"/><circle cx="12" cy="27.5" r="4.3" fill="none" stroke="#fff" stroke-width="2.4" opacity=".75"/><path d="M15.4 24.2C19 15.6 23.6 12.6 28.6 12.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M25 9.2l4 3.4-3.6 3.9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28.6" cy="27.5" r="4.3" fill="#fff"/></svg><div><b>B2C Migrator</b><span>by Titan Tech Consulting</span></div></div>
     <span class="badge"><b>Now launching</b>Free planner, policy analyzer and interactive demo</span>
-    <h1>Move from Azure AD B2C to Microsoft Entra, without a single password reset.</h1>
+    <h1>Move from Azure AD B2C to Microsoft External Entra, without a single password reset.</h1>
     <p class="lede">B2C Migrator analyzes your custom policies, moves every account, and carries each password across at the user's next sign-in. It all runs inside your own Azure.</p>
     <div class="ctas"><a class="btn primary" href="plan.html">Plan your migration</a><a class="btn" href="demo.html">Try the interactive demo</a></div>
     <div class="trust"><span>Runs in your tenant</span><span>No password resets</span><span>Dry runs and resume</span></div>
@@ -105,11 +105,11 @@
 .target.muted li::before{background:#c3c9d4}
 </style>
 <section class="band" id="targets"><div class="wrap">
-  <div class="head"><h2>Two destinations in Microsoft Entra</h2><p class="lede">Most B2C tenants hold customers. Some also hold partners or staff who belong in your workforce directory. Plan both from one place.</p></div>
+  <div class="head"><h2>Two destinations in Microsoft External Entra</h2><p class="lede">Most B2C tenants hold customers. Some also hold partners or staff who belong in your workforce directory. Plan both from one place.</p></div>
   <div class="grid g2">
-    <div class="card target"><h3>Microsoft Entra External ID <span class="pill ok">Available</span></h3><p>For customers and consumers: sign-up, sign-in, social accounts and self-service password reset.</p>
+    <div class="card target"><h3>Microsoft External Entra External ID <span class="pill ok">Available</span></h3><p>For customers and consumers: sign-up, sign-in, social accounts and self-service password reset.</p>
       <ul><li>Local accounts with passwords moved at sign-in</li><li>Google, Facebook and Apple accounts kept linked</li><li>Custom attributes copied across</li><li>Policy logic rebuilt as user flows and extensions</li></ul></div>
-    <div class="card target muted"><h3>Microsoft Entra ID (workforce) <span class="pill plan">Planned</span></h3><p>For partner, contractor or employee accounts that should live in your company directory.</p>
+    <div class="card target muted"><h3>Microsoft External Entra ID (workforce) <span class="pill plan">Planned</span></h3><p>For partner, contractor or employee accounts that should live in your company directory.</p>
       <ul><li>Identify which B2C accounts belong in the workforce tenant</li><li>Plan B2B guest or member accounts</li><li>Map groups and app access</li><li>Ask us about early access</li></ul></div>
   </div>
 </div></section>
@@ -330,14 +330,14 @@ draw();
       <button type="button" role="tab" aria-selected="false" data-t="3">Details + support</button>
     </div>
     <div class="lbody">
-      <div data-p="0"><p>Move customer identities from Azure AD B2C to Microsoft Entra External ID without password resets. Analyze custom policies, migrate every account with dry runs and resume, and move each password at the user's next sign-in. Everything runs in your subscription.</p>
+      <div data-p="0"><p>Move customer identities from Azure AD B2C to Microsoft External Entra External ID without password resets. Analyze custom policies, migrate every account with dry runs and resume, and move each password at the user's next sign-in. Everything runs in your subscription.</p>
         <h4>Key capabilities</h4><ul><li>Custom policy analyzer with readiness score</li><li>Bulk export and import with progress, retries and resume</li><li>Just-in-time password migration</li><li>Migration portal with job history and reports</li></ul></div>
       <div data-p="1" hidden><div class="plans">
         <div><b>Self-service</b><div class="price">Monthly subscription · pricing at launch</div><ul><li>Full migration portal</li><li>Policy analyzer</li><li>Password migration function</li><li>Email support</li></ul></div>
         <div class="pick"><b>Guided migration</b><div class="price">Monthly subscription · pricing at launch</div><ul><li>Everything in Self-service</li><li>Setup with our engineers</li><li>Help rebuilding policy logic</li><li>Monthly engineering hours</li></ul></div>
       </div><p class="small" style="margin-top:12px">Plans and pricing are being finalized and may change before launch.</p></div>
-      <div data-p="2" hidden><ul><li>Migration portal (Azure App Service) with Microsoft Entra sign-in</li><li>Password migration function (Azure Functions)</li><li>Key Vault for client secrets and the encryption certificate</li><li>Storage for export files and job history</li><li>Application Insights for monitoring</li></ul><p style="margin-top:12px">You fill in your tenant details and app registrations during install. Secrets go straight into your Key Vault.</p></div>
-      <div data-p="3" hidden><dl class="kv"><dt>Publisher</dt><dd>Titan Tech Consulting LLC</dd><dt>Offer type</dt><dd>Azure Application (managed application)</dd><dt>Source</dt><dd>Azure AD B2C</dd><dt>Targets</dt><dd>Microsoft Entra External ID; Entra ID (workforce) planned</dd><dt>Support</dt><dd>saikiran@titantecconsulting.com</dd></dl></div>
+      <div data-p="2" hidden><ul><li>Migration portal (Azure App Service) with Microsoft External Entra sign-in</li><li>Password migration function (Azure Functions)</li><li>Key Vault for client secrets and the encryption certificate</li><li>Storage for export files and job history</li><li>Application Insights for monitoring</li></ul><p style="margin-top:12px">You fill in your tenant details and app registrations during install. Secrets go straight into your Key Vault.</p></div>
+      <div data-p="3" hidden><dl class="kv"><dt>Publisher</dt><dd>Titan Tech Consulting LLC</dd><dt>Offer type</dt><dd>Azure Application (managed application)</dd><dt>Source</dt><dd>Azure AD B2C</dd><dt>Targets</dt><dd>Microsoft External Entra External ID; External Entra ID (workforce) planned</dd><dt>Support</dt><dd>saikiran@titantecconsulting.com</dd></dl></div>
     </div>
   </div>
 </div></section>
@@ -371,7 +371,7 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)ret
     </ol>
     <div class="grid">
       <div class="card"><h3>What gets installed</h3><ul class="list"><li>Migration portal (App Service)</li><li>Password migration function (Azure Functions)</li><li>Key Vault for secrets and certificates</li><li>Storage and Application Insights</li></ul></div>
-      <div class="card"><h3>What you need</h3><ul class="list"><li>An Azure AD B2C tenant</li><li>A Microsoft Entra External ID tenant</li><li>An Azure subscription</li><li>An admin for app registrations in both tenants</li></ul></div>
+      <div class="card"><h3>What you need</h3><ul class="list"><li>An Azure AD B2C tenant</li><li>A Microsoft External Entra External ID tenant</li><li>An Azure subscription</li><li>An admin for app registrations in both tenants</li></ul></div>
     </div>
   </div>
 </div></section>
@@ -386,7 +386,7 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)ret
     <div class="card"><h3>Data stays in your tenant</h3><p>Everything runs in your subscription. Exports, logs and secrets never leave it.</p></div>
     <div class="card"><h3>Passwords never stored</h3><p>Checked in memory at sign-in and handed to Entra. Never written or logged.</p></div>
     <div class="card"><h3>Secrets in Key Vault</h3><p>Read only by managed identities, never by people or code files.</p></div>
-    <div class="card"><h3>Admin-only access</h3><p>Microsoft Entra sign-in to the portal, with an optional allow list.</p></div>
+    <div class="card"><h3>Admin-only access</h3><p>Microsoft External Entra sign-in to the portal, with an optional allow list.</p></div>
   </div>
 </div></section>
 

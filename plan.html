@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Migration planner | B2C Migrator</title>
-<meta name="description" content="Plan your Azure AD B2C migration: tick your requirements and get coverage in Microsoft Entra, a recommended approach and a phased plan.">
+<meta name="description" content="Plan your Azure AD B2C migration: tick your requirements and get coverage in Microsoft External Entra, a recommended approach and a phased plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
@@ -76,7 +76,7 @@ details.all summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--bl
 
 <header class="band phead"><div class="wrap">
   <h1>Plan your migration</h1>
-  <p class="lede">Tick what your B2C setup does today. You'll see how each requirement is covered in Microsoft Entra, a recommended approach, and a phased plan you can send us for a proposal.</p>
+  <p class="lede">Tick what your B2C setup does today. You'll see how each requirement is covered in Microsoft External Entra, a recommended approach, and a phased plan you can send us for a proposal.</p>
   <p class="small" style="margin-top:10px">Nothing you enter leaves this page unless you choose to email it.</p>
 </div></header>
 
@@ -239,7 +239,7 @@ function summary(m,a,p){
   L.push('B2C Migrator – migration plan');
   const who=[$('cname').value,$('ccompany').value].filter(Boolean).join(', ');
   if(who) L.push('From: '+who+($('cemail').value?' <'+$('cemail').value+'>':''));
-  L.push('Target: '+({ext:'Microsoft Entra External ID',wf:'Microsoft Entra ID (workforce)',both:'External ID and Entra ID (workforce)'})[m.target]);
+  L.push('Target: '+({ext:'Microsoft External Entra External ID',wf:'Microsoft External Entra ID (workforce)',both:'External ID and Entra ID (workforce)'})[m.target]);
   L.push(`Size: ${m.users.toLocaleString()} accounts, ${m.apps} apps, ${m.pols} custom policies`);
   L.push(`Built in: ${m.pct}% (${m.c.ok} of ${m.sel.length})`);
   L.push('','Approach:',...a.map(x=>'- '+x[0]));
