@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration planner | B2C Migrator</title>
+<meta name="description" content="Plan your Azure AD B2C migration: tick your requirements and get coverage in Microsoft Entra, a recommended approach and a phased plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"%3E%3Crect width="40" height="40" rx="11" fill="#3b5bdb"/%3E%3Crect x="1" y="1" width="38" height="19" rx="10" fill="#fff" opacity=".07"/%3E%3Ccircle cx="12" cy="27.5" r="4.3" fill="none" stroke="#fff" stroke-width="2.4" opacity=".75"/%3E%3Cpath d="M15.4 24.2C19 15.6 23.6 12.6 28.6 12.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/%3E%3Cpath d="M25 9.2l4 3.4-3.6 3.9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/%3E%3Ccircle cx="28.6" cy="27.5" r="4.3" fill="#fff"/%3E%3C/svg%3E">
+</head>
+<body>
+
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#3b5bdb"/><rect x="1" y="1" width="38" height="19" rx="10" fill="#fff" opacity=".07"/><circle cx="12" cy="27.5" r="4.3" fill="none" stroke="#fff" stroke-width="2.4" opacity=".75"/><path d="M15.4 24.2C19 15.6 23.6 12.6 28.6 12.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M25 9.2l4 3.4-3.6 3.9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28.6" cy="27.5" r="4.3" fill="#fff"/></svg>B2C Migrator <small>by Titan Tech Consulting</small></a>
+  <button id="menuBtn" class="btn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  <div class="navlinks" id="navlinks">
+    <a href="index.html#features">Product</a><a href="plan.html" aria-current="page">Planner</a><a href="analyzer.html">Policy analyzer</a><a href="demo.html">Demo</a><a href="index.html#deploy">Deploy</a>
+    <a class="btn primary" href="#result">See your plan</a>
+  </div>
+</div></nav>
+
+<style>
+.phead{padding-bottom:28px}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 12px;margin:0 0 16px;background:#fff}
+legend{font-weight:600;padding:0 6px;font-size:15px}
+.hint{font-size:13.5px;color:var(--faint);margin:-2px 0 10px}
+.opt{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.opt:first-of-type{border-top:0}
+.opt input{width:18px;height:18px;accent-color:var(--blue);flex:none;margin:0}
+.opt span.l{flex:1}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.seg{grid-template-columns:minmax(0,1fr)}}
+.seg label{border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;display:block}
+.seg label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.seg input{accent-color:var(--blue);margin:0 6px 0 0}
+.seg b{font-weight:600}
+.seg small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.nums{grid-template-columns:minmax(0,1fr)}}
+.nums label,.contact label{display:block;font-size:13.5px;color:var(--mute);font-weight:500}
+input[type=number],input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:16px;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contact .full{grid-column:1/-1}
+@media(max-width:560px){.contact{grid-template-columns:minmax(0,1fr)}}
+.pill.check{background:var(--plan-soft);color:var(--plan)}
+/* results */
+.res{position:sticky;top:76px}
+@media(max-width:960px){.res{position:static}}
+.res .card{padding:22px}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.score b{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--soft);margin:14px 0 10px}
+.bar i{display:block;height:100%;transition:width .3s}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.sub{font-size:13px;color:var(--faint);margin:18px 0 6px;font-weight:600}
+.rec{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:8px}
+.rec b{display:block;font-weight:600;font-size:14.5px}
+.rec span{color:var(--mute);font-size:14px}
+.items{margin-top:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.item .why{grid-column:1/-1;color:var(--mute);font-size:13.5px}
+.phases{list-style:none;padding:0;margin:8px 0 0;counter-reset:p}
+.phases li{counter-increment:p;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:8px 0;font-size:14px;border-top:1px solid var(--line)}
+.phases li::before{content:counter(p);width:22px;height:22px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:600}
+.phases span{color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.acts .btn{flex:1 1 auto;justify-content:center}
+.msg{font-size:13.5px;color:var(--ok);min-height:20px;margin-top:8px}
+details.all summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--blue);margin-top:10px}
+</style>
+
+<header class="band phead"><div class="wrap">
+  <h1>Plan your migration</h1>
+  <p class="lede">Tick what your B2C setup does today. You'll see how each requirement is covered in Microsoft Entra, a recommended approach, and a phased plan you can send us for a proposal.</p>
+  <p class="small" style="margin-top:10px">Nothing you enter leaves this page unless you choose to email it.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap layout">
+  <form id="f" autocomplete="off" onsubmit="return false">
+    <fieldset><legend>Where are your users going?</legend>
+      <div class="seg">
+        <label><input type="radio" name="target" id="tExt" value="ext" checked><b>External ID</b><small>Customers and consumers</small></label>
+        <label><input type="radio" name="target" id="tWf" value="wf"><b>Entra ID (workforce)</b><small>Partners, contractors, staff</small></label>
+        <label><input type="radio" name="target" id="tBoth" value="both"><b>Both</b><small>Split accounts by type</small></label>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Size</legend>
+      <div class="nums">
+        <label for="users">User accounts<input id="users" type="number" min="0" step="1000" value="250000"></label>
+        <label for="apps">Apps that sign in<input id="apps" type="number" min="1" value="3"></label>
+        <label for="pols">Custom policies<input id="pols" type="number" min="0" value="4"></label>
+      </div>
+    </fieldset>
+
+    <div id="groups"></div>
+
+    <fieldset><legend>Anything else?</legend>
+      <p class="hint">Optional. Included only in the summary you send.</p>
+      <div class="contact">
+        <label for="cname">Your name<input id="cname" type="text"></label>
+        <label for="ccompany">Organization<input id="ccompany" type="text"></label>
+        <label for="cemail" class="full">Work email<input id="cemail" type="email"></label>
+        <label for="cnotes" class="full">Other requirements or deadlines<textarea id="cnotes" placeholder="For example: must finish before our fiscal year end; 3 regional B2C tenants"></textarea></label>
+      </div>
+    </fieldset>
+  </form>
+
+  <aside class="res" id="result" aria-live="polite">
+    <div class="card">
+      <div class="score"><b id="pct">–</b><span>of your requirements are built in</span></div>
+      <div class="bar" id="bar"></div>
+      <div class="keys" id="keys"></div>
+
+      <div class="sub">Recommended approach</div>
+      <div id="recs"></div>
+
+      <div class="sub">Needs attention</div>
+      <div class="items" id="attn"></div>
+      <details class="all"><summary>Show everything covered</summary><div class="items" id="okitems"></div></details>
+
+      <div class="sub">Phased plan · <span id="size"></span></div>
+      <ol class="phases" id="phases"></ol>
+
+      <div class="acts">
+        <a class="btn primary" id="mail" href="#">Email this plan to request a proposal</a>
+        <button class="btn" id="copy" type="button">Copy summary</button>
+        <button class="btn" id="reset" type="button">Reset</button>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+      <p class="small" style="margin-top:6px">A planning guide based on current Microsoft documentation. We confirm every item on the scoping call.</p>
+    </div>
+  </aside>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 Titan Tech Consulting LLC</span>
+  <nav><a href="index.html">Home</a><a href="analyzer.html">Policy analyzer</a><a href="demo.html">Demo</a></nav>
+  <span>Microsoft, Azure and Entra are trademarks of the Microsoft group of companies.</span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={ok:['Built in','ok'],dev:['Build','dev'],no:['Not supported','no'],check:['Confirm','check'],plan:['Planned','plan']};
+
+// [id, label, status, how it's handled, checked by default]
+const GROUPS=[
+ ['Sign-in methods','What do customers use to sign in today?',[
+  ['emailpw','Email and password','ok','Built-in sign-up and sign-in flow. Passwords move at each user\'s first sign-in.',1],
+  ['username','Username and password','check','Confirm username sign-in support for your tenant type before committing.',0],
+  ['emailotp','Email one-time code','ok','Built-in passwordless email sign-in.',0],
+  ['phone','Phone number sign-in','check','SMS works for MFA; confirm phone-number sign-in for your scenario.',0],
+  ['passkey','Passkeys','ok','Available in standard External ID tenants.',0],
+  ['google','Google','ok','Built-in provider. Existing accounts stay linked.',1],
+  ['facebook','Facebook','ok','Built-in provider. Existing accounts stay linked.',0],
+  ['apple','Apple','ok','Built-in provider. Existing accounts stay linked.',0],
+  ['otheridp','Other social or custom OpenID Connect providers','no','Not supported when wired through custom policies. Check whether enterprise OIDC federation covers it.',0],
+  ['entfed','Enterprise SAML or OIDC federation (business partners)','ok','Built in as a SAML or OIDC identity provider.',0]]],
+ ['Multi-factor authentication','How is MFA used today?',[
+  ['smsmfa','SMS codes','ok','Built-in MFA, required through Conditional Access.',1],
+  ['emailmfa','Email codes','ok','Built-in MFA method.',0],
+  ['totp','Authenticator app (TOTP)','check','Confirm current authenticator support for External ID tenants.',0],
+  ['condmfa','MFA only for some users or apps','ok','Conditional Access policies replace orchestration preconditions.',0]]],
+ ['Policy logic and experience','What do your custom policies do?',[
+  ['attrs','Custom user attributes (e.g. loyalty ID)','ok','Created as custom attributes and copied during import.',1],
+  ['restval','Validate sign-up data with your API','dev','Rebuilt as an OnAttributeCollectionSubmit extension.',1],
+  ['prefill','Pre-fill or hide fields from your API','dev','Rebuilt as an OnAttributeCollectionStart extension.',0],
+  ['claims','Add claims to tokens from your API','dev','Rebuilt as an OnTokenIssuanceStart custom claims provider.',1],
+  ['emailprov','Send codes through your own email service','dev','Rebuilt as an OnOtpSend extension.',0],
+  ['branding','Branded sign-in pages (logo, colors)','ok','Company branding in External ID.',1],
+  ['customui','Fully custom sign-in UI (your own HTML and JavaScript)','dev','Native Authentication SDK or a custom front end.',0],
+  ['profile','Profile edit page','dev','Built in your app with Microsoft Graph.',0],
+  ['terms','Terms of use acceptance','dev','Custom attribute plus an attribute-collection extension.',0],
+  ['invite','Invitation or magic links (id_token_hint)','dev','Redesigned in your app with Microsoft Graph.',0],
+  ['forcereset','Forced password reset','dev','Custom extension or Graph-driven process.',0],
+  ['age','Age gating or minor consent','no','No equivalent today. Enforce in your app.',0],
+  ['captcha','CAPTCHA on sign-in','no','Not available on sign-in at last check. Confirm the latest status.',0],
+  ['wsfed','WS-Federation apps','no','Move those apps to OpenID Connect or SAML.',0],
+  ['samlapps','SAML apps signing in with B2C','ok','Supported as SAML applications.',0]]],
+ ['Compliance and operations','Anything your security or compliance team requires?',[
+  ['residency','Data must stay in a specific region','check','Tenant location is chosen at creation. Confirm region availability.',0],
+  ['gov','Azure Government or sovereign cloud','check','Confirm External ID availability in your cloud.',0],
+  ['audit','Audit trail of every migration run','ok','Job history and a migration report are built into the portal.',1],
+  ['envs','Separate dev, test and production tenants','ok','Install once per environment; the same steps repeat.',1],
+  ['nodata','User data must not leave our Azure','ok','Everything runs in your subscription.',1]]]
+];
+
+$('groups').innerHTML=GROUPS.map(([t,h,items])=>`<fieldset><legend>${t}</legend><p class="hint">${h}</p>${items.map(([id,l,s,,d])=>
+ `<label class="opt" for="r_${id}"><input type="checkbox" id="r_${id}" ${d?'checked':''}><span class="l">${esc(l)}</span><span class="pill ${ST[s][1]}">${ST[s][0]}</span></label>`).join('')}</fieldset>`).join('');
+
+const ALL=GROUPS.flatMap(g=>g[2]);
+const num=(id,d)=>{const v=parseInt($(id).value,10);return isNaN(v)||v<0?d:v};
+let last='';
+
+function compute(){
+  const target=document.querySelector('input[name=target]:checked').value;
+  const sel=ALL.filter(r=>$('r_'+r[0]).checked).map(([id,l,s,how])=>({id,l,s,how}));
+  if(target!=='ext') sel.unshift({id:'wf',l:'Accounts moving to Entra ID (workforce)',s:'plan',how:'Workforce target is planned. We scope which accounts move and how (B2B guest or member).'});
+  const users=num('users',0),apps=Math.max(1,num('apps',1)),pols=num('pols',0);
+  const c={ok:0,dev:0,no:0,check:0,plan:0};sel.forEach(r=>c[r.s]++);
+  const tot=sel.length||1;
+  return {target,sel,users,apps,pols,c,tot,pct:sel.length?Math.round(c.ok/tot*100):0};
+}
+
+function approach(m){
+  const r=[];
+  const hasPw=m.sel.some(x=>['emailpw','username'].includes(x.id));
+  if(m.users>5e6) r.push(['High-scale compatibility mode, or standard with advanced workers','Over 5 million accounts: compare keeping users in place (fewer features) with a full move using parallel workers.']);
+  else if(m.users>1e6) r.push(['Standard migration with parallel workers','Copy accounts into a new External ID tenant in batches, with delta runs before cutover.']);
+  else r.push(['Standard migration','Copy accounts into a new External ID tenant, then cut apps over.']);
+  if(hasPw) r.push(['Just-in-time password migration','Passwords move at each user\'s first sign-in, so nobody gets a reset email.']);
+  if(m.c.dev) r.push([`${m.c.dev} custom authentication extension${m.c.dev>1?'s':''} or app changes`,'Your policy logic is rebuilt as small Azure Functions called by Entra.']);
+  if(m.c.no) r.push(['Decisions needed on unsupported items','Each one gets a workaround or an agreed change in your app.']);
+  if(m.target!=='ext') r.push(['Workforce scoping','Decide which accounts belong in Entra ID and how they sign in.']);
+  return r;
+}
+
+function plan(m){
+  const score=m.c.dev*2+m.c.no*2+m.c.check+m.c.plan*3+Math.min(m.apps,20)*0.6+Math.min(m.pols,20)*0.8+(m.users>1e6?3:m.users>1e5?1:0);
+  const size=score<9?'Small scope':score<18?'Medium scope':'Large scope';
+  const ph=[
+    ['Assessment','Run the analyzer on all '+m.pols+' polic'+(m.pols===1?'y':'ies')+', confirm items marked Confirm, agree on targets.'],
+    ['Build the target','Create tenants, user flows, branding'+(m.c.dev?', and '+m.c.dev+' extension'+(m.c.dev>1?'s':''):'')+'.'],
+    ['Pilot','Install B2C Migrator in a test tenant, migrate test users, sign in with real apps.'],
+    ['Migrate','Export, dry run and import'+(m.users?' about '+m.users.toLocaleString()+' accounts':'')+(m.apps>1?', then cut over '+m.apps+' apps in waves':', then cut the app over')+'.'],
+    ['Close out','Track password migration, retire B2C apps, hand over the report.']];
+  return {size,ph};
+}
+
+function summary(m,a,p){
+  const L=[];
+  L.push('B2C Migrator – migration plan');
+  const who=[$('cname').value,$('ccompany').value].filter(Boolean).join(', ');
+  if(who) L.push('From: '+who+($('cemail').value?' <'+$('cemail').value+'>':''));
+  L.push('Target: '+({ext:'Microsoft Entra External ID',wf:'Microsoft Entra ID (workforce)',both:'External ID and Entra ID (workforce)'})[m.target]);
+  L.push(`Size: ${m.users.toLocaleString()} accounts, ${m.apps} apps, ${m.pols} custom policies`);
+  L.push(`Built in: ${m.pct}% (${m.c.ok} of ${m.sel.length})`);
+  L.push('','Approach:',...a.map(x=>'- '+x[0]));
+  const att=m.sel.filter(x=>x.s!=='ok');
+  if(att.length) L.push('','Needs attention:',...att.map(x=>`- [${ST[x.s][0]}] ${x.l}: ${x.how}`));
+  L.push('','Built in:',...m.sel.filter(x=>x.s==='ok').map(x=>'- '+x.l));
+  L.push('',p.size+':',...p.ph.map((x,i)=>`${i+1}. ${x[0]} – ${x[1]}`));
+  if($('cnotes').value.trim()) L.push('','Notes:',$('cnotes').value.trim());
+  return L.join('\n');
+}
+
+function render(){
+  const m=compute(),a=approach(m),p=plan(m);
+  $('pct').textContent=m.sel.length?m.pct+'%':'–';
+  const order=['ok','dev','check','plan','no'],col={ok:'var(--ok)',dev:'var(--dev)',check:'#9aa3b2',plan:'#c3c9d4',no:'var(--no)'};
+  $('bar').innerHTML=order.map(k=>`<i style="width:${m.c[k]/m.tot*100}%;background:${col[k]}"></i>`).join('');
+  $('keys').innerHTML=order.filter(k=>m.c[k]).map(k=>`<span class="pill ${ST[k][1]}">${m.c[k]} ${ST[k][0].toLowerCase()}</span>`).join('');
+  $('recs').innerHTML=a.map(([t,d])=>`<div class="rec"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+  const att=m.sel.filter(x=>x.s!=='ok');
+  $('attn').innerHTML=att.length?att.map(x=>`<div class="item"><span>${esc(x.l)}</span><span class="pill ${ST[x.s][1]}">${ST[x.s][0]}</span><span class="why">${esc(x.how)}</span></div>`).join(''):'<p class="small">Nothing. Everything you selected is built in.</p>';
+  $('okitems').innerHTML=m.sel.filter(x=>x.s==='ok').map(x=>`<div class="item"><span>${esc(x.l)}</span><span class="pill ok">Built in</span><span class="why">${esc(x.how)}</span></div>`).join('')||'<p class="small">None selected.</p>';
+  $('size').textContent=p.size;
+  $('phases').innerHTML=p.ph.map(([t,d])=>`<li><div><b>${esc(t)}</b><br><span>${esc(d)}</span></div></li>`).join('');
+  last=summary(m,a,p);
+  const body=last.length>1800?last.slice(0,1800)+'\n…(full summary copied separately)':last;
+  $('mail').href='mailto:saikiran@titantecconsulting.com?subject='+encodeURIComponent('B2C Migrator proposal request'+($('ccompany').value?' – '+$('ccompany').value:''))+'&body='+encodeURIComponent(body);
+  save();
+}
+
+const KEY='b2cm-planner-v1';
+function save(){try{const d={};document.querySelectorAll('#f input,#f textarea').forEach(e=>{d[e.id]=e.type==='checkbox'||e.type==='radio'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;Object.entries(d).forEach(([id,v])=>{const e=$(id);if(!e)return;if(e.type==='checkbox'||e.type==='radio')e.checked=!!v;else e.value=v})}catch(e){}}
+
+$('f').addEventListener('input',render);
+$('f').addEventListener('change',render);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('msg').textContent='Summary copied. Paste it into an email to saikiran@titantecconsulting.com.'}catch(e){$('msg').textContent='Copy was blocked by your browser. Use the email button instead.'}});
+$('reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+$('mail').addEventListener('click',()=>{$('msg').textContent='Opening your email app. If nothing opens, use Copy summary and email saikiran@titantecconsulting.com.'});
+
+const b=$('menuBtn'),n=document.querySelector('nav.top');
+b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
+
+load();render();
+}
+</script>
+</body>
+</html>
