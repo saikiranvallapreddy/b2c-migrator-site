@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2C Migrator | Titan Tech Consulting</title>
+<meta name="description" content="B2C Migrator moves your customers from Azure AD B2C to Microsoft Entra External ID without password resets, inside your own Azure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1b21);--ink:light-dark(#121212,#e8eef1);--mute:light-dark(#56616a,#9fb0b8);--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#6fb3d4);--panel:light-dark(#e3ecf0,#172730);--rule:light-dark(#cfd8dc,#2a3a42);--deep:#14303d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.2vw,54px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+p{margin:0}
+.band{padding:clamp(44px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;margin-top:14px;font-size:17px}
+a{color:var(--slate)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn.red{background:#e3120b;color:#fff}.btn.ghost{border-color:#5d8293;color:#fff}
+a:focus-visible,.btn:focus-visible{outline:3px solid #6fb3d4;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);border-bottom:1px solid #2f5263}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}
+.logo i{font-style:normal;background:#e3120b;padding:3px 9px;font-size:14px}
+.logo small{font-weight:500;color:#9fbccb;font-size:13px}
+.links{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.links a{color:#d9e6ec;text-decoration:none;font-size:15px;padding:10px 0}
+.links a.btn{color:#fff;padding:0 16px;min-height:40px;font-size:15px}
+#menuBtn{display:none;background:none;border:1px solid #5d8293;color:#fff;border-radius:6px;min-height:40px;padding:0 12px;font:inherit;font-size:15px;cursor:pointer}
+@media(max-width:760px){.links a:not(.btn){display:none}#menuBtn{display:inline-flex;align-items:center}
+nav.top.open{flex-wrap:wrap}nav.top.open .links{width:100%;flex-direction:column;align-items:stretch;gap:0}nav.top.open .links a:not(.btn){display:block;padding:12px 0;border-top:1px solid #2f5263}}
+</style>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="#top"><i>B2C</i>Migrator <small>by Titan Tech Consulting</small></a>
+  <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  <div class="links" id="navlinks">
+    <a href="#who">Who it's for</a><a href="#features">Features</a><a href="#see">Demo</a><a href="analyzer.html">Policy analyzer</a><a href="#how">How it works</a><a href="#deploy">Deploy</a><a href="#faq">FAQ</a>
+    <a class="btn red" href="demo.html">Try the demo</a>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--deep);color:#eef4f7;padding-top:clamp(36px,6vw,80px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{color:#fff}
+.hero .lede{color:#b9cdd6}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.note{font-size:13px;color:#8fa9b5;margin-top:14px}
+.art{width:100%;height:auto;display:block}
+@keyframes flow{from{offset-distance:0%}to{offset-distance:100%}}
+.dot{offset-path:path("M150 190 C 260 120, 330 120, 450 190");animation:flow 3.2s linear infinite}
+</style>
+<header class="hero band" id="top"><div class="wrap hgrid">
+  <div>
+    <h1>Move your customers off Azure AD B2C without a single password reset.</h1>
+    <p class="lede">B2C Migrator moves user accounts and custom-policy logic from Azure AD B2C to Microsoft Entra External ID. It runs inside your own Azure, and your customers keep their email and password.</p>
+    <div class="ctas"><a class="btn red" href="demo.html">Try the interactive demo</a><a class="btn ghost" href="mailto:saikiran@titantecconsulting.com?subject=B2C%20Migrator">Talk to us</a></div>
+    <p class="note">The demo runs in your browser with made-up sample data. Nothing to install.</p>
+  </div>
+  <svg class="art" viewBox="0 0 600 380" role="img" aria-label="Customer accounts flowing from an Azure AD B2C tenant to an Entra External ID tenant inside your Azure subscription">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5868"/><stop offset="1" stop-color="#26404d"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fb4"/><stop offset="1" stop-color="#2e6f8e"/></linearGradient>
+    </defs>
+    <rect x="20" y="20" width="560" height="340" rx="18" fill="none" stroke="#3d6273" stroke-dasharray="6 6"/>
+    <text x="40" y="52" fill="#8fb1c0" font-family="Inter,sans-serif" font-size="14">Your Azure subscription</text>
+    <ellipse cx="150" cy="300" rx="100" ry="14" fill="#0c1f27"/>
+    <rect x="60" y="110" width="180" height="180" rx="14" fill="url(#g1)"/>
+    <rect x="60" y="110" width="180" height="40" rx="14" fill="#4b6c7c"/>
+    <text x="150" y="136" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="15">Azure AD B2C</text>
+    <g fill="#8fb1c0">
+      <circle cx="105" cy="185" r="11"/><rect x="92" y="199" width="26" height="18" rx="9"/>
+      <circle cx="150" cy="185" r="11"/><rect x="137" y="199" width="26" height="18" rx="9"/>
+      <circle cx="195" cy="185" r="11"/><rect x="182" y="199" width="26" height="18" rx="9"/>
+    </g>
+    <text x="150" y="258" text-anchor="middle" fill="#b9cdd6" font-family="Inter,sans-serif" font-size="13">custom policies (XML)</text>
+    <ellipse cx="450" cy="300" rx="100" ry="14" fill="#0c1f27"/>
+    <rect x="360" y="110" width="180" height="180" rx="14" fill="url(#g2)"/>
+    <rect x="360" y="110" width="180" height="40" rx="14" fill="#5aa6c9"/>
+    <text x="450" y="136" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="15">Entra External ID</text>
+    <g fill="#e6f3f9">
+      <circle cx="405" cy="185" r="11"/><rect x="392" y="199" width="26" height="18" rx="9"/>
+      <circle cx="450" cy="185" r="11"/><rect x="437" y="199" width="26" height="18" rx="9"/>
+      <circle cx="495" cy="185" r="11"/><rect x="482" y="199" width="26" height="18" rx="9"/>
+    </g>
+    <text x="450" y="258" text-anchor="middle" fill="#e6f3f9" font-family="Inter,sans-serif" font-size="13">user flows + extensions</text>
+    <path d="M150 190 C 260 120, 330 120, 450 190" fill="none" stroke="#e3120b" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".8" transform="translate(0,-90)"/>
+    <g transform="translate(0,-90)">
+      <circle class="dot" r="7" fill="#ff6a5e"/><circle class="dot" r="7" fill="#ff6a5e" style="animation-delay:-1.07s"/><circle class="dot" r="7" fill="#ff6a5e" style="animation-delay:-2.13s"/>
+    </g>
+    <rect x="232" y="186" width="136" height="30" rx="15" fill="#e3120b"/>
+    <text x="300" y="206" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="600" font-size="13">no password reset</text>
+    <rect x="200" y="318" width="200" height="30" rx="6" fill="#1c3f4f"/>
+    <text x="300" y="338" text-anchor="middle" fill="#cfe2ea" font-family="Inter,sans-serif" font-size="13">Key Vault · secrets stay here</text>
+  </svg>
+</div></header>
+
+<style>
+.why{background:var(--panel)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:2px solid var(--ink);margin-top:28px}
+.facts div{padding:18px 22px 18px 0;border-bottom:1px solid var(--rule)}
+.facts b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(36px,5vw,56px);line-height:1}
+.facts b.hot{color:var(--red)}
+.facts span{color:var(--mute)}
+.src{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<section class="why band" id="why"><div class="wrap">
+  <h2>Azure AD B2C is winding down, and custom policies don't move by themselves</h2>
+  <p class="lede">Microsoft's customer identity future is Entra External ID. B2C keeps working for now, but every new feature goes to External ID, and teams on custom policies have the most work to do.</p>
+  <div class="facts">
+    <div><b>May 2025</b><span>Microsoft stopped selling new Azure AD B2C tenants</span></div>
+    <div><b>May 2030</b><span>B2C support continues until at least then, with no new features</span></div>
+    <div><b class="hot">0</b><span>custom policies that carry over as they are: each one is rebuilt as user flows and extensions</span></div>
+  </div>
+  <p class="src">Dates from Microsoft's published Azure AD B2C guidance.</p>
+</div></section>
+
+<style>
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:28px}
+.who div{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:20px}
+.who b{display:block;font-size:18px;margin-bottom:4px}
+.who span{color:var(--mute)}
+.who .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--slate);margin-bottom:8px}
+</style>
+<section class="band" id="who"><div class="wrap">
+  <h2>Built for teams running Azure AD B2C today</h2>
+  <div class="who">
+    <div><span class="tag">Government and public sector</span><b>Citizen portals</b><span>Hundreds of thousands of residents signing in to renew, pay or apply. Nobody should get a reset letter.</span></div>
+    <div><span class="tag">Retail and consumer brands</span><b>Loyalty and shopping accounts</b><span>Keep sign-ins smooth through the switch, so customers don't drop off at checkout.</span></div>
+    <div><span class="tag">SaaS and software companies</span><b>Customer sign-in for your product</b><span>Move your users without pausing releases, and rebuild policy logic as clean extensions.</span></div>
+    <div><span class="tag">Microsoft partners</span><b>Consultancies doing the migration</b><span>A repeatable toolkit and a readiness report you can hand to your client on day one.</span></div>
+  </div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:32px}
+.feat div{border-top:3px solid var(--slate);padding-top:14px}
+.feat svg{width:36px;height:36px;margin-bottom:10px}
+.feat p{color:var(--mute);margin-top:6px}
+</style>
+<section class="band" id="features"><div class="wrap">
+  <h2>One app for the whole move</h2>
+  <div class="feat">
+    <div><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="4" width="20" height="26" rx="3" fill="none" stroke="var(--slate)" stroke-width="2.5"/><path d="M10 12h10M10 17h10M10 22h6" stroke="var(--slate)" stroke-width="2.5"/><circle cx="26" cy="25" r="6" fill="var(--bg)" stroke="var(--red)" stroke-width="2.5"/><path d="M30 29l4 4" stroke="var(--red)" stroke-width="2.5"/></svg>
+      <h3>Policy analyzer</h3><p>Reads your custom policy XML and shows what each step becomes in External ID: built in, needs an extension, or no equivalent.</p><p style="margin-top:8px"><a href="analyzer.html" style="font-weight:600">Try it free on your own policies →</a></p></div>
+    <div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="12" cy="11" r="5" fill="var(--slate)"/><circle cx="24" cy="11" r="5" fill="var(--slate)"/><path d="M3 28c1-6 5-9 9-9s8 3 9 9M15 28c1-6 5-9 9-9s8 3 9 9" fill="none" stroke="var(--slate)" stroke-width="2.5"/></svg>
+      <h3>Bulk user migration</h3><p>Exports every account from B2C and creates it in External ID with names, sign-in methods and custom attributes. Safe to re-run.</p></div>
+    <div><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="12" cy="18" r="7" fill="none" stroke="var(--red)" stroke-width="2.5"/><path d="M19 18h14M28 18v6M32 18v4" stroke="var(--red)" stroke-width="2.5"/></svg>
+      <h3>Passwords move at sign-in</h3><p>When a customer first signs in, their B2C password is checked and saved in External ID. No reset emails, no support calls.</p></div>
+    <div><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3l12 5v9c0 8-5 13-12 16C11 30 6 25 6 17V8z" fill="none" stroke="var(--slate)" stroke-width="2.5"/><path d="M12 18l4 4 8-8" fill="none" stroke="var(--slate)" stroke-width="2.5"/></svg>
+      <h3>Runs in your Azure</h3><p>Installs into your own subscription. User data, secrets and logs never leave your environment.</p></div>
+  </div>
+</div></section>
+
+<style>
+.see{background:var(--deep);color:#eef4f7}
+.see h2{color:#fff}
+.see .lede{color:#b9cdd6}
+.frame{margin-top:26px;border-radius:12px;overflow:hidden;border:1px solid #2f5263;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.bar{display:flex;align-items:center;gap:8px;background:#0c1f27;padding:10px 14px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3d6273}
+.bar span{margin-left:8px;font-size:13px;color:#8fa9b5}
+.frame iframe{display:block;width:100%;height:min(78vh,760px);border:0;background:#fff}
+.see .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.see .row span{font-size:14px;color:#8fa9b5}
+</style>
+<section class="see band" id="see"><div class="wrap">
+  <h2>See it in action</h2>
+  <p class="lede">Click through a full migration right here: connect tenants, analyze a policy, move 12,480 sample users, then sign in as a customer and watch the password move.</p>
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>B2C Migrator · migration portal (sample data)</span></div>
+  <iframe src="demo.html?embed=1#connect" title="B2C Migrator interactive demo" loading="lazy"></iframe></div>
+  <div class="row"><a class="btn red" href="demo.html">Open the demo full screen</a><span>Tip: in the sign-in step, the sample password is Contoso#2026.</span></div>
+</div></section>
+
+<style>
+.own{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.own{grid-template-columns:minmax(0,1fr)}}
+.own ul{margin:16px 0 0;padding-left:20px;color:var(--mute)}
+.own li{margin:6px 0}
+.score{background:var(--panel);border-radius:12px;padding:22px}
+.score b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:64px;line-height:1}
+.score .sb{display:flex;height:14px;margin:14px 0 10px}
+.score .sb i{display:block;height:100%}
+.score small{color:var(--mute)}
+</style>
+<section class="band" id="analyze"><div class="wrap own">
+  <div>
+    <h2>Find out how ready your policies are, free</h2>
+    <p class="lede">Paste your custom policy XML, or load the files, and get a readiness score and a step-by-step mapping in seconds.</p>
+    <ul><li>Runs entirely in your browser. Your policies are never uploaded.</li><li>Flags the steps that need extensions or have no equivalent yet.</li><li>Copy the report and share it with your team.</li></ul>
+    <div style="margin-top:22px"><a class="btn red" href="analyzer.html">Open the policy analyzer</a></div>
+  </div>
+  <div class="score" aria-label="Example readiness result">
+    <small>Example result for a sign-up policy</small>
+    <b>58%</b><span>ready with built-in features</span>
+    <div class="sb"><i style="width:58%;background:var(--slate)"></i><i style="width:25%;background:#8a5a00"></i><i style="width:17%;background:var(--red)"></i></div>
+    <small>7 built in · 3 need extensions · 2 not supported</small>
+  </div>
+</div></section>
+
+<style>
+.how{background:var(--panel)}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{position:relative;padding:44px 14px 0 0;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;background:var(--slate);color:#fff;display:grid;place-items:center;font-weight:700;z-index:1}
+.steps li::after{content:"";position:absolute;top:15px;left:32px;right:0;height:2px;background:var(--rule)}
+.steps li:last-child::after{display:none}
+.steps li:last-child::before{background:var(--red)}
+.steps b{display:block;font-size:17px}
+.steps span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 22px 48px}.steps li::after{top:32px;bottom:0;left:15px;right:auto;width:2px;height:auto}}
+</style>
+<section class="how band" id="how"><div class="wrap">
+  <h2>How a migration runs</h2>
+  <p class="lede">Five steps from the admin portal. Each one can be repeated, so you can test with a few users before moving everyone.</p>
+  <ol class="steps">
+    <li><b>Analyze</b><span>Upload your custom policies and get a readiness report.</span></li>
+    <li><b>Export</b><span>Read every user from B2C. B2C itself is never changed.</span></li>
+    <li><b>Dry run</b><span>Check every account against External ID without creating anything.</span></li>
+    <li><b>Import</b><span>Create users in External ID, with progress, retries and resume.</span></li>
+    <li><b>First sign-in</b><span>Each password moves the first time the user signs in.</span></li>
+  </ol>
+</div></section>
+
+<style>
+.dgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.dsteps{counter-reset:d;list-style:none;padding:0;margin:0}
+.dsteps li{counter-increment:d;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.dsteps li::before{content:counter(d);font-family:"Source Serif 4",Georgia,serif;font-size:28px;line-height:1;color:var(--red)}
+.dsteps b{display:block}
+.dsteps span{color:var(--mute)}
+.box{background:var(--panel);border-radius:10px;padding:20px 22px}
+.box+.box{margin-top:16px}
+.box h3{font-size:19px;margin-bottom:8px}
+.box ul{margin:0;padding-left:20px;color:var(--mute)}
+.box li{margin:4px 0}
+.status{display:inline-block;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);font-weight:600;font-size:14px;padding:3px 10px;border-radius:4px;margin-top:14px}
+</style>
+<section class="band" id="deploy"><div class="wrap">
+  <h2>Deploy it in your own Azure</h2>
+  <p class="lede">B2C Migrator installs as a managed application from the Azure portal. Setup is a guided install, and we can do it with you.</p>
+  <span class="status">Microsoft Marketplace listing coming soon. Pilot installs available on request.</span>
+  <div class="dgrid">
+    <ol class="dsteps">
+      <li><div><b>Get it from Microsoft Marketplace</b><span>Choose B2C Migrator in the Azure portal and pick a subscription and region close to your B2C tenant.</span></div></li>
+      <li><div><b>Fill in the setup screens</b><span>Enter your B2C and External ID tenant details and app registrations. Secrets go straight into a Key Vault in your subscription.</span></div></li>
+      <li><div><b>Sign in to the migration portal</b><span>Only people in your organization you allow can open it.</span></div></li>
+      <li><div><b>Turn on password migration</b><span>Run the included setup script to connect External ID to the password function.</span></div></li>
+      <li><div><b>Analyze, test, then migrate</b><span>Start with a dry run and a handful of test users, then move everyone.</span></div></li>
+    </ol>
+    <div>
+      <div class="box"><h3>What gets installed</h3><ul><li>Admin portal (Azure App Service)</li><li>Password migration function (Azure Functions)</li><li>Key Vault for secrets and certificates</li><li>Storage and Application Insights monitoring</li></ul></div>
+      <div class="box"><h3>What you need</h3><ul><li>An Azure AD B2C tenant (source)</li><li>An Entra External ID tenant (target)</li><li>An Azure subscription</li><li>An admin who can create app registrations in both tenants</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sec{background:var(--deep);color:#eef4f7}
+.sec h2{color:#fff}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
+.sgrid div{border-left:3px solid #e3120b;padding-left:16px}
+.sgrid b{display:block;color:#fff}
+.sgrid span{color:#b9cdd6}
+</style>
+<section class="sec band" id="security"><div class="wrap">
+  <h2>Built for identity data</h2>
+  <div class="sgrid">
+    <div><b>Your data stays put</b><span>Everything runs in your subscription. We never receive your users.</span></div>
+    <div><b>Passwords never stored or logged</b><span>A password is checked in memory at sign-in and handed to External ID. That's it.</span></div>
+    <div><b>Secrets in Key Vault</b><span>App secrets and the encryption certificate live in your Key Vault, read by managed identities.</span></div>
+    <div><b>Only your admins get in</b><span>The portal uses Microsoft Entra sign-in, with an optional allow list.</span></div>
+  </div>
+</div></section>
+
+<style>
+.faq details{border-bottom:1px solid var(--rule);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:32px;align-items:center}
+.faq summary::after{content:"+";font-size:24px;color:var(--slate)}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mute);margin-top:10px;max-width:70ch}
+.faqwrap{max-width:860px}
+</style>
+<section class="band faq" id="faq"><div class="wrap faqwrap">
+  <h2>Questions</h2>
+  <div style="margin-top:20px">
+    <details><summary>Do my customers have to reset their passwords?</summary><p>No. Each password moves the first time that customer signs in to External ID. They use the same email and password as before.</p></details>
+    <details><summary>Does it rebuild my custom policies automatically?</summary><p>It analyzes them and tells you exactly what each step becomes: a built-in setting, a custom authentication extension, or something with no equivalent today. Rebuilding the logic is still engineering work, and we can help with it.</p></details>
+    <details><summary>Does any of our user data leave our Azure?</summary><p>No. The app runs in your subscription, and exports, logs and secrets stay there.</p></details>
+    <details><summary>Can we test before moving everyone?</summary><p>Yes. Run a dry run, import a few test users, and sign in as them before you import the rest. Every step can be repeated.</p></details>
+    <details><summary>What about social sign-in like Google or Facebook?</summary><p>Accounts that sign in with Google, Facebook or Apple are moved with their link intact, once those providers are set up in External ID. Other providers are flagged in the analysis.</p></details>
+  </div>
+</div></section>
+
+<style>
+.cta{background:#e3120b;color:#fff}
+.cta h2{color:#fff}
+.cta .row{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.cta .lede{color:#ffe1de}
+.cta .btn{background:#fff;color:#b10d07}
+footer{background:var(--deep);color:#8fa9b5;padding:22px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:#cfe2ea}
+</style>
+<section class="cta band"><div class="wrap row">
+  <div><h2>See it with your own policies</h2><p class="lede">Tell us about your B2C setup and we'll walk you through a migration plan.</p></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="mailto:saikiran@titantecconsulting.com?subject=B2C%20Migrator">saikiran@titantecconsulting.com</a><a class="btn ghost" href="demo.html" style="border-color:#fff">Try the demo</a></div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Titan Tech Consulting LLC</span><span>Microsoft, Azure and Entra are trademarks of the Microsoft group of companies.</span></div></footer>
+
+<script>
+{
+const b=document.getElementById('menuBtn'),n=document.querySelector('nav.top');
+b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='Menu'}));
+}
+</script>
+</body>
+</html>

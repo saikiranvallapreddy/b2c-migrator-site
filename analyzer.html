@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy analyzer | B2C Migrator by Titan Tech Consulting</title>
+<meta name="description" content="Free in-browser analyzer: paste Azure AD B2C custom policy XML and see what each step becomes in Microsoft Entra External ID.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--mute:light-dark(#5a636a,#9aa8b0);--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#6fb3d4);--panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#cfd8dc,#2a3a42);--ochre:light-dark(#8a5a00,#e0a840);--grey:light-dark(#6b7378,#8f9aa0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,34px)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.scroll,pre{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+nav.top{position:sticky;top:0;z-index:10;background:#14303d;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);border-bottom:1px solid #2f5263}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}
+.logo i{font-style:normal;background:#e3120b;padding:3px 9px;font-size:14px}
+.logo small{font-weight:500;color:#9fbccb;font-size:13px}
+.links{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.links a{color:#d9e6ec;text-decoration:none;font-size:15px;padding:10px 0}
+.links a[aria-current]{color:#fff;font-weight:600;border-bottom:2px solid #e3120b}
+.links a.cta{background:#e3120b;color:#fff;border-radius:6px;padding:0 16px;min-height:40px;display:inline-flex;align-items:center;font-weight:600}
+@media(max-width:760px){.links a.hide{display:none}}
+</style>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="index.html"><i>B2C</i>Migrator <small>by Titan Tech Consulting</small></a>
+  <div class="links"><a class="hide" href="index.html#features">Features</a><a href="analyzer.html" aria-current="page">Policy analyzer</a><a class="hide" href="index.html#deploy">Deploy</a><a class="cta" href="demo.html">Try the demo</a></div>
+</nav>
+
+<style>
+header.band{padding-bottom:16px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 10px;margin-bottom:14px}
+.lede{max-width:68ch;color:var(--mute);margin:12px 0 0}
+</style>
+<header class="band"><div class="wrap">
+  <span class="tab">Free tool</span>
+  <h1>See what your custom policies become in Entra External ID</h1>
+  <p class="lede">Paste Azure AD B2C custom policy XML. Each journey step and technical profile is mapped to its External ID equivalent as you type, using the same four statuses as Microsoft's Migration Policy Analyzer. Everything runs in your browser, so your policies never leave your computer.</p>
+</div></header>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+.ed{background:var(--panel);padding:16px;border-radius:8px}
+.ed label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bar select{flex:1 1 200px}
+.filebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);cursor:pointer;font-weight:600}
+.filebtn:focus-within{outline:3px solid var(--slate)}
+textarea{width:100%;height:clamp(320px,52vh,620px);font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:12px;resize:vertical;tab-size:2}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:6px 0 0}
+.small{font-size:13px;color:var(--mute);margin:6px 0 0}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(44px,6vw,64px);line-height:1;font-weight:600}
+.stackbar{display:flex;height:14px;margin:12px 0 8px;background:var(--rule)}
+.stackbar i{display:block;height:100%;transition:width .3s}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.keys b{font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.av{background:var(--slate)}.cd{background:var(--ochre)}.ns{background:var(--red)}.vf{background:var(--grey)}
+.journey{margin-top:22px}
+.journey h3{font-size:18px;margin:0 0 10px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch;margin-bottom:8px}
+.step .b,.step .t{border:1px solid var(--rule);border-radius:6px;padding:10px 12px;background:var(--bg)}
+.step .b{border-left:4px solid var(--ink)}
+.step .t{border-left:4px solid var(--c,var(--grey))}
+.arrow{display:grid;place-items:center;color:var(--mute);font-weight:700}
+.n{font-size:13px;color:var(--mute)}
+.nm{font-weight:600;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--c,var(--grey));border-radius:3px;padding:1px 7px;margin-top:6px}
+.note{font-size:14px;color:var(--mute);margin-top:4px}
+.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 3px var(--red)}100%{box-shadow:0 0 0 0 transparent}}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr)}.arrow{height:22px}.arrow span{transform:rotate(90deg)}}
+</style>
+<main class="band" style="padding-top:8px"><div class="wrap work">
+  <section class="ed" aria-label="Policy XML">
+    <div class="bar">
+      <select id="preset" aria-label="Sample policy">
+        <option value="signup">Sample: sign-up with REST validation, social, age gate</option>
+        <option value="profile">Sample: profile edit and invitation link</option>
+        <option value="reset">Sample: password reset with custom email OTP</option>
+      </select>
+      <label class="filebtn" for="files">Load .xml files</label><input id="files" type="file" accept=".xml,text/xml" multiple hidden>
+      <button id="copy" type="button">Copy report</button>
+    </div>
+    <label for="xml">Custom policy XML: paste it, or load your base, extensions and relying party files together</label>
+    <textarea id="xml" spellcheck="false"></textarea>
+    <p class="err" id="err" role="status"></p>
+    <p class="small">Samples are made-up policies for demonstration. Everything runs in your browser; nothing is uploaded.</p>
+  </section>
+
+  <section aria-label="Migration map">
+    <div class="score">
+      <div class="big" id="pct">–</div>
+      <div><div style="font-weight:600">ready with built-in External ID features</div><div class="small" id="cnt"></div></div>
+    </div>
+    <div class="stackbar" id="sbar"></div>
+    <div class="keys" id="keys"></div>
+    <div id="map"></div>
+  </section>
+</div></main>
+
+<style>
+.find{border-top:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15px}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td .chip{margin-top:0}
+</style>
+<section class="band find"><div class="wrap">
+  <h2>Every element, mapped</h2>
+  <p class="small">Heuristic mapping for planning. Confirm against the official Migration Policy Analyzer in your B2C tenant before committing to an estimate.</p>
+  <table class="stack"><thead><tr><th>B2C element</th><th>Kind</th><th>External ID target</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+
+
+<script>
+{
+
+const S={av:["Available","var(--slate)"],cd:["Custom development","var(--ochre)"],ns:["Not supported","var(--red)"],vf:["Verify","var(--grey)"]};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=(el,n)=>[...el.getElementsByTagNameNS('*',n)];
+const kid=(el,n)=>el?[...el.children].find(c=>c.localName===n):null;
+const kids=(el,n)=>el?[...el.children].filter(c=>c.localName===n):[];
+const meta=tp=>{const o={};kids(kid(tp,'Metadata'),'Item').forEach(i=>o[i.getAttribute('Key')]=i.textContent.trim());return o};
+
+function classify(tp,isVal){
+  if(!tp) return {k:'vf',t:'Profile not found in pasted files',n:'Paste the base and extensions files too, or check the reference.'};
+  const id=tp.id, p=tp.proto, h=tp.handler, m=tp.meta, mu=(m.METADATA||m.authorization_endpoint||m.ProviderName||'').toLowerCase(), L=id.toLowerCase();
+  if(/age|minor|majority/.test(L)) return {k:'ns',t:'No equivalent: age gating',n:'Age gating is not supported in External ID. Collect birth date as an attribute and enforce rules in your app.'};
+  if(/captcha/.test(L)||/captcha/i.test(h)) return {k:'ns',t:'No equivalent: CAPTCHA on sign-in',n:'Track the Entra roadmap; consider fraud protection integrations.'};
+  if(/idtokenhint|magiclink|invit/.test(L)) return {k:'vf',t:'Redesign: app-issued invitation or link',n:'id_token_hint style journeys usually move into app logic plus Microsoft Graph.'};
+  if(p==='WsFed') return {k:'ns',t:'No equivalent: WS-Federation',n:'Move the relying party to OIDC or SAML.'};
+  if(p==='SAML2'){ if(/artifact/i.test(JSON.stringify(m))) return {k:'ns',t:'No equivalent: SAML artifact binding',n:'Switch the IdP to POST binding.'}; return {k:'av',t:'Enterprise SAML federation',n:'Configure as a SAML/WS-Fed identity provider.'}; }
+  if(p==='OAuth1'||(p==='OAuth2'&&/twitter|linkedin|amazon|github/.test(mu+L))) return {k:'ns',t:'No equivalent: this social provider',n:'Only Google, Facebook and Apple are built in; consider dropping or replacing it.'};
+  if(p==='OAuth2'||p==='OpenIdConnect'){
+    if(/facebook|google|apple/.test(mu+L)) return {k:'av',t:'Built-in social identity provider',n:'Recreate the provider in the External ID admin center.'};
+    if(/login\.microsoftonline|sts\.windows|microsoftonline/.test(mu)) return {k:'av',t:'Enterprise OIDC federation (Entra ID)',n:'Configure as an OIDC identity provider.'};
+    return {k:'ns',t:'No equivalent: custom third-party OIDC',n:'Third-party IdPs wired through custom policies are not supported; check whether enterprise OIDC federation covers it.'};
+  }
+  if(/RestfulProvider/.test(h)){
+    if(isVal) return {k:'cd',t:'OnAttributeCollectionSubmit extension',n:'Return continue, show a validation error, or block sign-up.'};
+    if(/email|otp|sendgrid|mail/.test(L)) return {k:'cd',t:'OnOtpSend custom email provider',n:'Send the verification code through your own email service.'};
+    if(/prefill|lookup|start/.test(L)) return {k:'cd',t:'OnAttributeCollectionStart extension',n:'Pre-fill or hide fields before the page renders.'};
+    return {k:'cd',t:'OnTokenIssuanceStart custom claims provider',n:'Add claims from your API just before the token is issued; map them with a claims mapping policy.'};
+  }
+  if(/SelfAssertedAttributeProvider/.test(h)){
+    if(/profileedit|updateprofile/.test(L)) return {k:'cd',t:'App page + Microsoft Graph',n:'Profile edit is not a user flow; build it in your app.'};
+    if(/passwordreset|forgot/.test(L)) return {k:'av',t:'Self-service password reset',n:'Enable SSPR on the sign-up/sign-in flow.'};
+    return {k:'av',t:'User flow attributes',n:'Add these fields as built-in or custom user attributes on the sign-up flow.'};
+  }
+  if(/AzureActiveDirectoryProvider/.test(h)) return {k:'av',t:'Handled by the directory',n:'Reads and writes happen automatically; no action.'};
+  if(/PhoneFactor|AzureMfa/.test(h)) return {k:'av',t:'Built-in MFA + Conditional Access',n:'Enable SMS/email MFA and require it with a Conditional Access policy.'};
+  if(/OneTimePassword/.test(h)) return {k:'av',t:'Built-in email one-time passcode',n:'Use email OTP sign-in or verification.'};
+  if(/JwtIssuer/.test(h)) return {k:'av',t:'Token issuance (built in)',n:'Configure token claims on the app registration.'};
+  if(/SSOSessionProvider|Session/.test(h)) return {k:'av',t:'Built-in session and Keep Me Signed In',n:'Tune session lifetime with Conditional Access.'};
+  if(/ClaimsTransformation/.test(h)) return {k:'cd',t:'Logic inside an extension or your app',n:'There are no claims transformations; move the logic to code.'};
+  return {k:'vf',t:'Check manually',n:'Unrecognised handler: '+(h||p||'none')};
+}
+
+function analyze(src){
+  const doc=new DOMParser().parseFromString(src,'application/xml');
+  const pe=doc.getElementsByTagName('parsererror')[0];
+  if(pe) throw new Error('XML error: '+pe.textContent.split('\n')[0].slice(0,140));
+  const tps={}, valIds=new Set();
+  all(doc,'TechnicalProfile').forEach(tp=>{
+    const id=tp.getAttribute('Id'); if(!id) return;
+    const pr=kid(tp,'Protocol');
+    const prev=tps[id]||{};
+    tps[id]={id,proto:pr?.getAttribute('Name')||prev.proto||'',handler:pr?.getAttribute('Handler')||prev.handler||'',meta:{...prev.meta,...meta(tp)}};
+    kids(kid(tp,'ValidationTechnicalProfiles'),'ValidationTechnicalProfile').forEach(v=>valIds.add(v.getAttribute('ReferenceId')));
+  });
+  const used=new Set(), journeys=[];
+  all(doc,'UserJourney').forEach(j=>{
+    const steps=kids(kid(j,'OrchestrationSteps'),'OrchestrationStep').map(s=>{
+      const type=s.getAttribute('Type'), order=s.getAttribute('Order'), pre=kids(kid(s,'Preconditions'),'Precondition').length;
+      let refs=[], r;
+      if(type==='CombinedSignInAndSignUp'||type==='ClaimsProviderSelection') r={k:'av',t:'Sign-up and sign-in user flow',n:'Provider choices become identity providers on the flow.'};
+      else if(type==='SendClaims'){refs=[s.getAttribute('CpimIssuerTechnicalProfileReferenceId')].filter(Boolean);r={k:'av',t:'Token issued to the app',n:'Built in.'}}
+      else if(type==='InvokeSubJourney') r={k:'vf',t:'Sub-journey: flatten into a user flow',n:'Check what the sub-journey does.'};
+      else if(type==='GetClaims') r={k:'vf',t:'Input claims from the request',n:'Query-string claims usually move to app logic or extensions.'};
+      else if(type==='ClaimsExchange'){
+        refs=kids(kid(s,'ClaimsExchanges'),'ClaimsExchange').map(c=>c.getAttribute('TechnicalProfileReferenceId'));
+        const rs=refs.map(x=>classify(tps[x],valIds.has(x)));
+        const rank={ns:3,vf:2,cd:1,av:0};
+        r=rs.sort((a,b)=>rank[b.k]-rank[a.k])[0]||{k:'vf',t:'No technical profile',n:''};
+        if(refs.length>1) r={...r,n:refs.length+' providers in this step; worst status shown. '+r.n};
+      } else r={k:'vf',t:'Step type '+type,n:''};
+      if(pre&&r.k==='av') r={...r,n:r.n+' Has '+pre+' precondition(s): move conditions to Conditional Access or app logic.'};
+      refs.forEach(x=>used.add(x));
+      return {order,type,refs,pre,...r};
+    });
+    journeys.push({id:j.getAttribute('Id'),steps});
+  });
+  valIds.forEach(v=>used.add(v));
+  const rows=[];
+  used.forEach(id=>{const r=classify(tps[id],valIds.has(id));rows.push({el:id,kind:valIds.has(id)?'Validation profile':'Technical profile',...r})});
+  all(doc,'ClaimsTransformation').forEach(c=>rows.push({el:c.getAttribute('Id'),kind:'Claims transformation',k:'cd',t:'Logic inside an extension or your app',n:c.getAttribute('TransformationMethod')||''}));
+  all(doc,'ClaimType').filter(c=>/^extension_/.test(c.getAttribute('Id')||'')).forEach(c=>rows.push({el:c.getAttribute('Id'),kind:'Custom attribute',k:'av',t:'Custom user attribute',n:'Migrated with the user import.'}));
+  all(doc,'ContentDefinition').forEach(c=>{const u=(kid(c,'LoadUri')?.textContent||'').trim(); if(u&&!/^~\/tenant\//.test(u)) rows.push({el:c.getAttribute('Id'),kind:'Custom page',k:'av',t:'Company branding',n:'Custom HTML becomes branding (logo, colours, CSS). For full control use the Native Authentication SDK.'})});
+  if(all(doc,'ScriptExecution').some(s=>/allow/i.test(s.textContent))) rows.push({el:'ScriptExecution = Allow',kind:'Page JavaScript',k:'cd',t:'Native Authentication SDK or custom UI',n:'Hosted pages do not run your JavaScript.'});
+  const unique=[...new Map(rows.map(r=>[r.kind+r.el,r])).values()];
+  return {journeys,rows:unique};
+}
+
+const $=id=>document.getElementById(id);
+let prev=new Map(), last=null;
+function render(){
+  let res;
+  try{res=analyze($('xml').value);$('err').textContent=''}catch(e){$('err').textContent=e.message;return}
+  last=res;
+  const c={av:0,cd:0,ns:0,vf:0}; res.rows.forEach(r=>c[r.k]++);
+  const tot=res.rows.length||1;
+  $('pct').textContent=res.rows.length?Math.round(c.av/tot*100)+'%':'–';
+  $('cnt').textContent=res.rows.length+' elements found in '+res.journeys.length+' journey'+(res.journeys.length===1?'':'s');
+  $('sbar').innerHTML=Object.keys(S).map(k=>`<i class="${k}" style="width:${c[k]/tot*100}%" title="${S[k][0]}"></i>`).join('');
+  $('keys').innerHTML=Object.keys(S).map(k=>`<span><span class="dot ${k}"></span>${S[k][0]} <b>${c[k]}</b></span>`).join('');
+  const next=new Map();
+  $('map').innerHTML=res.journeys.map(j=>`<div class="journey"><h3>${esc(j.id)}</h3>${j.steps.map(s=>{
+    const key=j.id+'|'+s.order, sig=s.type+s.refs.join()+s.k+s.t; next.set(key,sig);
+    const fl=prev.size&&prev.get(key)!==sig?' flash':'';
+    return `<div class="step${fl}"><div class="b"><div class="n">Step ${esc(s.order)} · ${esc(s.type)}${s.pre?' · conditional':''}</div><div class="nm">${esc(s.refs.join(', ')||'—')}</div></div><div class="arrow"><span>→</span></div><div class="t" style="--c:${S[s.k][1]}"><div class="nm">${esc(s.t)}</div><span class="chip">${S[s.k][0]}</span><div class="note">${esc(s.n)}</div></div></div>`}).join('')}</div>`).join('')||'<p class="small">No UserJourney found. Paste a file that contains UserJourneys.</p>';
+  res.rows.forEach(r=>{const key='r|'+r.kind+r.el, sig=r.k+r.t; next.set(key,sig); r.fl=prev.size&&prev.get(key)!==sig});
+  const ord={ns:0,vf:1,cd:2,av:3};
+  $('rows').innerHTML=res.rows.slice().sort((a,b)=>ord[a.k]-ord[b.k]).map(r=>`<tr class="${r.fl?'flash':''}"><td><b style="overflow-wrap:anywhere">${esc(r.el)}</b></td><td>${esc(r.kind)}</td><td>${esc(r.t)}<div class="note">${esc(r.n)}</div></td><td><span class="chip" style="--c:${S[r.k][1]}">${S[r.k][0]}</span></td></tr>`).join('');
+  prev=next;
+}
+
+const SAMPLES={
+signup:`<TrustFrameworkPolicy xmlns="http://schemas.microsoft.com/online/cpim/schemas/2013/06" PolicyId="B2C_1A_SignUpOrSignin" TenantId="contoso.onmicrosoft.com">
+  <BuildingBlocks>
+    <ClaimsSchema>
+      <ClaimType Id="extension_loyaltyId"><DataType>string</DataType></ClaimType>
+      <ClaimType Id="extension_marketingOptIn"><DataType>boolean</DataType></ClaimType>
+    </ClaimsSchema>
+    <ClaimsTransformations>
+      <ClaimsTransformation Id="CreateDisplayName" TransformationMethod="FormatStringMultipleClaims"/>
+    </ClaimsTransformations>
+    <ContentDefinitions>
+      <ContentDefinition Id="api.signuporsignin"><LoadUri>https://cdn.contoso.com/b2c/unified.html</LoadUri></ContentDefinition>
+    </ContentDefinitions>
+  </BuildingBlocks>
+  <ClaimsProviders>
+    <ClaimsProvider><DisplayName>Facebook</DisplayName><TechnicalProfiles>
+      <TechnicalProfile Id="Facebook-OAUTH"><Protocol Name="OAuth2"/><Metadata><Item Key="ProviderName">facebook</Item></Metadata></TechnicalProfile>
+    </TechnicalProfiles></ClaimsProvider>
+    <ClaimsProvider><DisplayName>Partner IdP</DisplayName><TechnicalProfiles>
+      <TechnicalProfile Id="PartnerCo-OIDC"><Protocol Name="OpenIdConnect"/><Metadata><Item Key="METADATA">https://login.partnerco.example/.well-known/openid-configuration</Item></Metadata></TechnicalProfile>
+    </TechnicalProfiles></ClaimsProvider>
+    <ClaimsProvider><DisplayName>Local account</DisplayName><TechnicalProfiles>
+      <TechnicalProfile Id="LocalAccountSignUpWithLogonEmail">
+        <Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.SelfAssertedAttributeProvider, Web.TPEngine"/>
+        <ValidationTechnicalProfiles><ValidationTechnicalProfile ReferenceId="REST-ValidateLoyaltyId"/></ValidationTechnicalProfiles>
+      </TechnicalProfile>
+    </TechnicalProfiles></ClaimsProvider>
+    <ClaimsProvider><DisplayName>REST APIs</DisplayName><TechnicalProfiles>
+      <TechnicalProfile Id="REST-ValidateLoyaltyId"><Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.RestfulProvider, Web.TPEngine"/></TechnicalProfile>
+      <TechnicalProfile Id="REST-GetCRMClaims"><Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.RestfulProvider, Web.TPEngine"/></TechnicalProfile>
+    </TechnicalProfiles></ClaimsProvider>
+    <ClaimsProvider><DisplayName>Age gating</DisplayName><TechnicalProfiles>
+      <TechnicalProfile Id="AgeGating-ComputeMinor"><Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.ClaimsTransformationProtocolProvider, Web.TPEngine"/></TechnicalProfile>
+    </TechnicalProfiles></ClaimsProvider>
+    <ClaimsProvider><DisplayName>Phone MFA</DisplayName><TechnicalProfiles>
+      <TechnicalProfile Id="PhoneFactor-InputOrVerify"><Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.PhoneFactorProtocolProvider, Web.TPEngine"/></TechnicalProfile>
+    </TechnicalProfiles></ClaimsProvider>
+    <ClaimsProvider><DisplayName>Token issuer</DisplayName><TechnicalProfiles>
+      <TechnicalProfile Id="JwtIssuer"><Protocol Name="None" Handler="Web.TPEngine.Providers.JwtIssuerProtocolProvider, Web.TPEngine"/></TechnicalProfile>
+    </TechnicalProfiles></ClaimsProvider>
+  </ClaimsProviders>
+  <UserJourneys>
+    <UserJourney Id="SignUpOrSignIn">
+      <OrchestrationSteps>
+        <OrchestrationStep Order="1" Type="CombinedSignInAndSignUp" ContentDefinitionReferenceId="api.signuporsignin"/>
+        <OrchestrationStep Order="2" Type="ClaimsExchange">
+          <ClaimsExchanges>
+            <ClaimsExchange Id="FacebookExchange" TechnicalProfileReferenceId="Facebook-OAUTH"/>
+            <ClaimsExchange Id="SignUpWithLogonEmailExchange" TechnicalProfileReferenceId="LocalAccountSignUpWithLogonEmail"/>
+          </ClaimsExchanges>
+        </OrchestrationStep>
+        <OrchestrationStep Order="3" Type="ClaimsExchange">
+          <ClaimsExchanges><ClaimsExchange Id="Partner" TechnicalProfileReferenceId="PartnerCo-OIDC"/></ClaimsExchanges>
+        </OrchestrationStep>
+        <OrchestrationStep Order="4" Type="ClaimsExchange">
+          <ClaimsExchanges><ClaimsExchange Id="Age" TechnicalProfileReferenceId="AgeGating-ComputeMinor"/></ClaimsExchanges>
+        </OrchestrationStep>
+        <OrchestrationStep Order="5" Type="ClaimsExchange">
+          <Preconditions><Precondition Type="ClaimsExist" ExecuteActionsIf="false"><Value>isMfaRequired</Value></Precondition></Preconditions>
+          <ClaimsExchanges><ClaimsExchange Id="PhoneMfa" TechnicalProfileReferenceId="PhoneFactor-InputOrVerify"/></ClaimsExchanges>
+        </OrchestrationStep>
+        <OrchestrationStep Order="6" Type="ClaimsExchange">
+          <ClaimsExchanges><ClaimsExchange Id="CRM" TechnicalProfileReferenceId="REST-GetCRMClaims"/></ClaimsExchanges>
+        </OrchestrationStep>
+        <OrchestrationStep Order="7" Type="SendClaims" CpimIssuerTechnicalProfileReferenceId="JwtIssuer"/>
+      </OrchestrationSteps>
+    </UserJourney>
+  </UserJourneys>
+  <RelyingParty><DefaultUserJourney ReferenceId="SignUpOrSignIn"/><UserJourneyBehaviors><ScriptExecution>Allow</ScriptExecution></UserJourneyBehaviors></RelyingParty>
+</TrustFrameworkPolicy>`,
+profile:`<TrustFrameworkPolicy xmlns="http://schemas.microsoft.com/online/cpim/schemas/2013/06" PolicyId="B2C_1A_ProfileEdit" TenantId="contoso.onmicrosoft.com">
+  <ClaimsProviders>
+    <ClaimsProvider><DisplayName>Local</DisplayName><TechnicalProfiles>
+      <TechnicalProfile Id="SelfAsserted-ProfileUpdate"><Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.SelfAssertedAttributeProvider, Web.TPEngine"/></TechnicalProfile>
+      <TechnicalProfile Id="AAD-UserWriteProfileUsingObjectId"><Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.AzureActiveDirectoryProvider, Web.TPEngine"/></TechnicalProfile>
+      <TechnicalProfile Id="IdTokenHint_ExtractClaims"><Protocol Name="None"/><Metadata><Item Key="issuer">https://invites.contoso.example</Item></Metadata></TechnicalProfile>
+      <TechnicalProfile Id="JwtIssuer"><Protocol Name="None" Handler="Web.TPEngine.Providers.JwtIssuerProtocolProvider, Web.TPEngine"/></TechnicalProfile>
+    </TechnicalProfiles></ClaimsProvider>
+  </ClaimsProviders>
+  <UserJourneys>
+    <UserJourney Id="ProfileEdit">
+      <OrchestrationSteps>
+        <OrchestrationStep Order="1" Type="ClaimsExchange"><ClaimsExchanges><ClaimsExchange Id="Edit" TechnicalProfileReferenceId="SelfAsserted-ProfileUpdate"/></ClaimsExchanges></OrchestrationStep>
+        <OrchestrationStep Order="2" Type="ClaimsExchange"><ClaimsExchanges><ClaimsExchange Id="Write" TechnicalProfileReferenceId="AAD-UserWriteProfileUsingObjectId"/></ClaimsExchanges></OrchestrationStep>
+        <OrchestrationStep Order="3" Type="SendClaims" CpimIssuerTechnicalProfileReferenceId="JwtIssuer"/>
+      </OrchestrationSteps>
+    </UserJourney>
+    <UserJourney Id="InvitationSignUp">
+      <OrchestrationSteps>
+        <OrchestrationStep Order="1" Type="GetClaims" CpimIssuerTechnicalProfileReferenceId="IdTokenHint_ExtractClaims"/>
+        <OrchestrationStep Order="2" Type="ClaimsExchange"><ClaimsExchanges><ClaimsExchange Id="Hint" TechnicalProfileReferenceId="IdTokenHint_ExtractClaims"/></ClaimsExchanges></OrchestrationStep>
+        <OrchestrationStep Order="3" Type="SendClaims" CpimIssuerTechnicalProfileReferenceId="JwtIssuer"/>
+      </OrchestrationSteps>
+    </UserJourney>
+  </UserJourneys>
+</TrustFrameworkPolicy>`,
+reset:`<TrustFrameworkPolicy xmlns="http://schemas.microsoft.com/online/cpim/schemas/2013/06" PolicyId="B2C_1A_PasswordReset" TenantId="contoso.onmicrosoft.com">
+  <ClaimsProviders>
+    <ClaimsProvider><DisplayName>Reset</DisplayName><TechnicalProfiles>
+      <TechnicalProfile Id="LocalAccountDiscoveryUsingEmailAddress"><Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.SelfAssertedAttributeProvider, Web.TPEngine"/></TechnicalProfile>
+      <TechnicalProfile Id="REST-SendGridEmailOtp"><Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.RestfulProvider, Web.TPEngine"/></TechnicalProfile>
+      <TechnicalProfile Id="LocalAccountWritePasswordUsingObjectId"><Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.SelfAssertedAttributeProvider, Web.TPEngine"/></TechnicalProfile>
+      <TechnicalProfile Id="Captcha-Challenge"><Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.RestfulProvider, Web.TPEngine"/></TechnicalProfile>
+      <TechnicalProfile Id="JwtIssuer"><Protocol Name="None" Handler="Web.TPEngine.Providers.JwtIssuerProtocolProvider, Web.TPEngine"/></TechnicalProfile>
+    </TechnicalProfiles></ClaimsProvider>
+  </ClaimsProviders>
+  <UserJourneys>
+    <UserJourney Id="PasswordReset">
+      <OrchestrationSteps>
+        <OrchestrationStep Order="1" Type="ClaimsExchange"><ClaimsExchanges><ClaimsExchange Id="Captcha" TechnicalProfileReferenceId="Captcha-Challenge"/></ClaimsExchanges></OrchestrationStep>
+        <OrchestrationStep Order="2" Type="ClaimsExchange"><ClaimsExchanges><ClaimsExchange Id="Discover" TechnicalProfileReferenceId="LocalAccountDiscoveryUsingEmailAddress"/></ClaimsExchanges></OrchestrationStep>
+        <OrchestrationStep Order="3" Type="ClaimsExchange"><ClaimsExchanges><ClaimsExchange Id="Otp" TechnicalProfileReferenceId="REST-SendGridEmailOtp"/></ClaimsExchanges></OrchestrationStep>
+        <OrchestrationStep Order="4" Type="ClaimsExchange"><ClaimsExchanges><ClaimsExchange Id="NewPassword" TechnicalProfileReferenceId="LocalAccountWritePasswordUsingObjectId"/></ClaimsExchanges></OrchestrationStep>
+        <OrchestrationStep Order="5" Type="SendClaims" CpimIssuerTechnicalProfileReferenceId="JwtIssuer"/>
+      </OrchestrationSteps>
+    </UserJourney>
+  </UserJourneys>
+</TrustFrameworkPolicy>`};
+
+let tm;
+$('xml').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,250)});
+$('preset').addEventListener('change',()=>{$('xml').value=SAMPLES[$('preset').value];prev=new Map();render()});
+$('copy').addEventListener('click',async()=>{
+  if(!last) return;
+  const md=['# B2C → External ID migration map','',...last.journeys.flatMap(j=>['## '+j.id,...j.steps.map(s=>`- Step ${s.order} ${s.type} (${s.refs.join(', ')||'—'}) → ${s.t} [${S[s.k][0]}]`),'']),'## Elements','|Element|Kind|Target|Status|','|---|---|---|---|',...last.rows.map(r=>`|${r.el}|${r.kind}|${r.t}|${S[r.k][0]}|`)].join('\n');
+  try{await navigator.clipboard.writeText(md);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy blocked'}
+  setTimeout(()=>$('copy').textContent='Copy report',1800);
+});
+
+$('files').addEventListener('change',async e=>{
+  const fs=[...e.target.files];if(!fs.length)return;
+  const texts=await Promise.all(fs.map(f=>f.text()));
+  // Several policy files become one document so inheritance across files is visible.
+  const bodies=texts.map(t=>t.replace(/<\?xml[^>]*>/,'').trim());
+  $('xml').value=bodies.length===1?bodies[0]:'<PolicySet>\n'+bodies.join('\n')+'\n</PolicySet>';
+  prev=new Map();render();e.target.value='';
+});
+$('xml').value=SAMPLES.signup;render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2C Migrator demo | Titan Tech Consulting</title>
+<meta name="description" content="Clickable demo of B2C Migrator: move customer accounts from Azure AD B2C to Microsoft Entra External ID without password resets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--mute:light-dark(#5a636a,#9aa8b0);--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#6fb3d4);--panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#cfd8dc,#2a3a42);--ochre:light-dark(#8a5a00,#e0a840)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3.2vw,34px)}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 16px;cursor:pointer}
+button.primary{background:var(--slate);border-color:var(--slate);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.small{font-size:14px;color:var(--mute)}
+.lede{color:var(--mute);max-width:66ch;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+<style>.embed header.hero,.embed footer.hero,.embed .top{display:none}</style>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700}
+.brand i{background:var(--red);color:#fff;font-style:normal;font-size:14px;padding:4px 10px}
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;overflow-x:auto;padding:0 max(5vw,16px)}
+.steps a{flex:none;display:flex;gap:8px;align-items:center;padding:14px 14px 12px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
+.steps a b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:13px}
+.steps a.done b{background:var(--slate);border-color:var(--slate);color:#fff}
+.steps a[aria-current]{color:var(--ink);border-bottom-color:var(--red)}
+</style>
+<div class="top">
+  <a class="brand" href="index.html" style="color:inherit;text-decoration:none"><i>Demo</i> B2C Migrator <span class="small" style="font-weight:500">by Titan Tech Consulting</span></a>
+  <a href="index.html" class="small" style="color:var(--slate);font-weight:600">← Back to the website</a>
+  </div>
+
+<style>
+.hero{background:#14303d;color:#eef4f7}
+.hero h1{color:#fff;max-width:20ch}
+.hero .lede{color:#b9cdd6}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:28px;border-top:2px solid #fff}
+.facts div{padding:14px 18px 14px 0;border-bottom:1px solid #2f5263}
+.facts b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1;color:#fff}
+.facts b.hot{color:#ff6a5e}
+.facts span{font-size:15px;color:#b9cdd6}
+.does{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:26px}
+.does div{background:#1c3f4f;border-radius:8px;padding:14px 16px}
+.does div b{display:block;color:#fff;margin-bottom:2px}
+.does div span{font-size:15px;color:#b9cdd6}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.cta button{background:#e3120b;border-color:#e3120b;color:#fff;font-weight:600}
+.cta a{color:#fff;font-weight:600}
+.hero .src{font-size:13px;color:#8fa9b5;margin-top:18px}
+</style>
+<header class="hero band"><div class="wrap">
+  <h1>Azure AD B2C is winding down. Move your customers without a single password reset.</h1>
+  <p class="lede">B2C Migrator moves accounts and custom-policy logic from Azure AD B2C to Microsoft Entra External ID, inside your own Azure. Your users keep their email and password and never notice the switch.</p>
+  <div class="facts">
+    <div><b>May 2025</b><span>Microsoft stopped selling new Azure AD B2C tenants</span></div>
+    <div><b>May 2030</b><span>B2C support continues until at least then, with no new features</span></div>
+    <div><b class="hot">0</b><span>custom policies that carry over as is: each one has to be rebuilt in External ID</span></div>
+  </div>
+  <div class="does">
+    <div><b>Analyze your policies</b><span>See which steps are built in, need code, or have no equivalent.</span></div>
+    <div><b>Move every account</b><span>Bulk export and import with progress, retries and resume.</span></div>
+    <div><b>Keep every password</b><span>Passwords move at each user's first sign-in. No reset emails.</span></div>
+    <div><b>Stay in your tenant</b><span>Installs in your Azure subscription. Customer data never leaves it.</span></div>
+  </div>
+  <div class="cta">
+    <button type="button" id="bStart">Try the demo</button>
+    <a href="mailto:saikiran@titantecconsulting.com">Talk to us: saikiran@titantecconsulting.com</a>
+  </div>
+  <p class="src">Dates from Microsoft's published Azure AD B2C guidance. Product shown with made-up sample data.</p>
+</div></header>
+<nav class="steps" id="steps" aria-label="Migration steps"></nav>
+
+<style>
+.view{display:none}.view.on{display:block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:22px}
+.tenant{border:1px solid var(--rule);border-top:4px solid var(--ink);padding:18px;border-radius:0 0 8px 8px}
+.tenant h3{margin:4px 0 2px;font-size:20px}
+.tenant ul{list-style:none;padding:0;margin:14px 0 0}
+.tenant li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.tenant li::before{content:"";flex:none;width:12px;height:12px;border-radius:2px;margin-top:5px;background:var(--rule)}
+.tenant li.ok::before{background:var(--slate)}
+.tenant li.wait::before{background:var(--ochre)}
+.next{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+<main>
+<section class="view band" id="v-connect"><div class="wrap">
+  <h1>Connect your two tenants</h1>
+  <p class="lede">The app reads users from Azure AD B2C and writes them to Entra External ID. Each tenant gets its own app registration with only the permissions the step needs.</p>
+  <div class="grid2" id="tenants"></div>
+  <div class="next"><button class="primary" id="bConnect">Connect both tenants</button><span class="small" id="connMsg"></span></div>
+</div></section>
+
+<style>
+.ready{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-top:22px}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(44px,7vw,72px);line-height:1;font-weight:600}
+.sbar{display:flex;height:14px;background:var(--rule);margin:14px 0 8px}
+.sbar i{display:block;height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:0;margin-top:8px}
+.row>div{border:1px solid var(--rule);border-radius:6px;padding:10px 12px}
+.row .from{border-left:4px solid var(--ink)}
+.row .to{border-left:4px solid var(--c)}
+.row .ar{display:grid;place-items:center;border:0;color:var(--mute);font-weight:700}
+.chip{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--c);border-radius:3px;padding:1px 7px;margin-top:4px}
+.nm{font-weight:600;overflow-wrap:anywhere}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.row .ar{height:22px}.row .ar span{transform:rotate(90deg)}}
+</style>
+<section class="view band" id="v-analyze"><div class="wrap">
+  <h1>Your policies, mapped to External ID</h1>
+  <p class="lede">The analyzer reads every custom policy and shows what each step becomes. Contoso's sign-up policy is shown here.</p>
+  <div class="ready"><span class="big" id="readyPct">–</span><span><b>ready with built-in features</b><br><span class="small" id="readyCnt"></span></span></div>
+  <div class="sbar" id="readyBar"></div>
+  <div class="keys" id="readyKeys"></div>
+  <div id="policyRows" style="margin-top:16px"></div>
+  <div class="next"><button class="primary" data-go="migrate">Next: migrate users</button></div>
+</div></section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));border-top:2px solid var(--ink);margin-top:22px}
+.fig{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.fig b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(34px,5vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+.fig span{color:var(--mute);font-size:14px}
+.fig.bad b{color:var(--red)}
+.prog{height:16px;background:var(--rule);margin:18px 0 6px;display:flex}
+.prog i{display:block;height:100%;transition:width .25s}
+.jobs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.log{margin-top:18px;background:var(--panel);border-radius:8px;padding:12px 14px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;max-height:220px;overflow:auto;white-space:pre-wrap}
+</style>
+<section class="view band" id="v-migrate"><div class="wrap">
+  <h1>Move every account</h1>
+  <p class="lede">Export reads B2C. Import creates each user in External ID with a random password and a flag that says "real password not moved yet". Both are safe to re-run.</p>
+  <div class="figs">
+    <div class="fig"><b id="mExp">0</b><span>exported from B2C</span></div>
+    <div class="fig"><b id="mImp">0</b><span>created in External ID</span></div>
+    <div class="fig"><b id="mPw">0%</b><span>passwords moved at sign-in</span></div>
+    <div class="fig" id="mFailBox"><b id="mFail">0</b><span>failed</span></div>
+  </div>
+  <div class="prog" id="mBar"></div>
+  <div class="small" id="mKey">Nothing migrated yet.</div>
+  <div class="jobs">
+    <button id="bExport" class="primary">1. Export from B2C</button>
+    <button id="bDry" disabled>2. Dry run</button>
+    <button id="bImport" disabled>3. Import to External ID</button>
+    <button id="bRetry" disabled>Retry failures</button>
+  </div>
+  <div class="log" id="log" aria-live="polite">Ready.</div>
+  <div class="next"><button class="primary" data-go="signin" id="toSignin" disabled>Next: test a sign-in</button></div>
+</div></section>
+
+<style>
+.signin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;margin-top:22px;align-items:start}
+@media(max-width:860px){.signin{grid-template-columns:minmax(0,1fr)}}
+.users{display:grid;gap:8px}
+.user{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--rule);border-radius:6px;padding:10px 12px;text-align:left;width:100%;background:var(--bg);min-height:56px}
+.user[aria-pressed=true]{border-color:var(--slate);box-shadow:inset 0 0 0 1px var(--slate)}
+.tag{font-size:13px;font-weight:600;padding:1px 8px;border-radius:3px;white-space:nowrap}
+.tag.pending{background:color-mix(in srgb,var(--ochre) 18%,transparent);color:var(--ochre)}
+.tag.moved{background:color-mix(in srgb,var(--slate) 18%,transparent);color:var(--slate)}
+.phone{border:1px solid var(--rule);border-radius:14px;padding:22px;max-width:420px;background:var(--bg)}
+.phone label{font-size:14px;font-weight:600;display:block;margin:12px 0 4px}
+.phone input{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:6px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.phone .err{color:var(--red);font-size:14px;min-height:20px;margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:22px}
+.flow div{border:1px solid var(--rule);border-radius:6px;padding:10px;font-size:14px;transition:background .25s,border-color .25s}
+.flow div b{display:block;font-size:15px}
+.flow div.on{border-color:var(--slate);background:color-mix(in srgb,var(--slate) 14%,transparent)}
+.flow div.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section class="view band" id="v-signin"><div class="wrap">
+  <h1>The first sign-in moves the password</h1>
+  <p class="lede">Pick a customer and sign in with their old B2C password. External ID asks the migration function, which checks the password with B2C. If it's right, External ID keeps it and the customer never resets anything.</p>
+  <div class="signin">
+    <div>
+      <div class="small" style="margin-bottom:8px">Sample customers (password for all: <b>Contoso#2026</b>)</div>
+      <div class="users" id="users"></div>
+    </div>
+    <div>
+      <form class="phone" id="login" autocomplete="off">
+        <div class="small">contoso.ciamlogin.com</div>
+        <h2 style="font-size:24px;margin-top:4px">Sign in to Contoso Rewards</h2>
+        <label for="email">Email</label>
+        <input id="email" type="email" readonly>
+        <label for="pw">Password</label>
+        <input id="pw" type="password" placeholder="Old B2C password">
+        <div class="err" id="loginErr" role="status"></div>
+        <button class="primary" style="width:100%;margin-top:8px">Sign in</button>
+      </form>
+      <div class="flow" id="flow">
+        <div data-k="ext"><b>External ID</b><span>Flag is set: ask the function</span></div>
+        <div data-k="fn"><b>Migration function</b><span>Decrypts the password</span></div>
+        <div data-k="b2c"><b>Azure AD B2C</b><span>Checks it</span></div>
+        <div data-k="done"><b>Result</b><span id="flowResult">Waiting</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="next"><button class="primary" data-go="report">Next: report</button></div>
+</div></section>
+
+<style>
+pre.report{background:var(--panel);border-radius:8px;padding:16px;white-space:pre-wrap;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin-top:18px}
+</style>
+<section class="view band" id="v-report"><div class="wrap">
+  <h1>A report your stakeholders can read</h1>
+  <p class="lede">Everything that moved, what needs rebuilding, and who ran each step.</p>
+  <div class="next"><button class="primary" id="bCopy">Copy report</button><button id="bReset">Start the demo again</button></div>
+  <pre class="report" id="report"></pre>
+</div></section>
+</main>
+
+<footer class="hero band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;justify-content:space-between">
+  <div><h2 style="color:#fff">Planning your B2C migration?</h2><p class="lede" style="margin-top:6px">Get in touch to see B2C Migrator run against your own policies and tenants.</p></div>
+  <div class="cta" style="margin-top:0"><a href="mailto:saikiran@titantecconsulting.com">saikiran@titantecconsulting.com</a></div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>Number(v).toLocaleString();
+const sleep=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms));
+
+const VIEWS=[['connect','Connect'],['analyze','Analyze'],['migrate','Migrate'],['signin','Sign-in test'],['report','Report']];
+const TOTAL=12480, FAILS=37, PW='Contoso#2026';
+const POLICY=[
+ ['Step 1 · Sign-up or sign-in page','Sign-up and sign-in user flow','av'],
+ ['Step 2 · Facebook-OAUTH','Built-in social provider','av'],
+ ['Step 2 · LocalAccountSignUp','User flow attributes','av'],
+ ['Validation · REST-ValidateLoyaltyId','OnAttributeCollectionSubmit extension','cd'],
+ ['Step 3 · PartnerCo-OIDC','No equivalent: custom third-party OIDC','ns'],
+ ['Step 4 · AgeGating-ComputeMinor','No equivalent: age gating','ns'],
+ ['Step 5 · PhoneFactor-InputOrVerify','Built-in MFA + Conditional Access','av'],
+ ['Step 6 · REST-GetCRMClaims','OnTokenIssuanceStart custom claims','cd'],
+ ['Step 7 · JwtIssuer','Token issuance (built in)','av'],
+ ['ClaimsTransformation · CreateDisplayName','Logic in an extension or app','cd'],
+ ['Attribute · extension_loyaltyId','Custom user attribute','av'],
+ ['Page · unified.html','Company branding','av'],
+];
+const S={av:['Available','var(--slate)'],cd:['Custom development','var(--ochre)'],ns:['Not supported','var(--red)']};
+const USERS=['amara.okafor@example.com','li.wei@example.com','sofia.ramirez@example.com','noah.becker@example.com','priya.nair@example.com'];
+
+const fresh=()=>({view:'connect',connected:false,exported:0,imported:0,failed:0,dry:false,moved:[],user:USERS[0],log:['Ready.'],runBy:[]});
+let st=fresh();
+
+function go(v){st.view=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render()}
+
+function render(){
+  const idx=VIEWS.findIndex(x=>x[0]===st.view);
+  const done={connect:st.connected,analyze:st.connected&&idx>1,migrate:st.imported>0,signin:st.moved.length>0,report:false};
+  $('steps').innerHTML=VIEWS.map(([k,l],i)=>`<a href="#${k}" class="${done[k]?'done':''}" ${k===st.view?'aria-current="step"':''}><b>${done[k]?'✓':i+1}</b>${l}</a>`).join('');
+  VIEWS.forEach(([k])=>$('v-'+k).classList.toggle('on',k===st.view));
+  renderTenants();renderMigrate();renderUsers();
+  if(st.view==='report')$('report').textContent=report();
+}
+
+function renderTenants(){
+  const c=st.connected;
+  const T=[['Azure AD B2C · source','contosob2c.onmicrosoft.com',['Exporter app with User.Read.All','ROPC user flow B2C_1_ROPC for password checks','Read-only: nothing in B2C changes']],
+           ['Entra External ID · target','contosocustomers.onmicrosoft.com',['Importer app with User.ReadWrite.All','Migration flag attribute toBeMigrated','Password migration function connected']]];
+  $('tenants').innerHTML=T.map(([k,d,items])=>`<div class="tenant"><div class="small">${k}</div><h3>${d}</h3><ul>${items.map(t=>`<li class="${c?'ok':''}">${t}</li>`).join('')}</ul></div>`).join('');
+  $('bConnect').textContent=c?'Connected':'Connect both tenants';
+  $('bConnect').disabled=c;
+  $('connMsg').innerHTML=c?'<button class="primary" data-go="analyze">Next: analyze policies</button>':'';
+}
+
+function renderPolicy(){
+  const c={av:0,cd:0,ns:0};POLICY.forEach(p=>c[p[2]]++);
+  $('readyPct').textContent=Math.round(c.av/POLICY.length*100)+'%';
+  $('readyCnt').textContent=`${POLICY.length} elements in 1 journey`;
+  $('readyBar').innerHTML=Object.keys(S).map(k=>`<i style="width:${c[k]/POLICY.length*100}%;background:${S[k][1]}"></i>`).join('');
+  $('readyKeys').innerHTML=Object.keys(S).map(k=>`<span><span class="dot" style="background:${S[k][1]}"></span>${S[k][0]} <b>${c[k]}</b></span>`).join('');
+  $('policyRows').innerHTML=POLICY.map(([f,t,k])=>`<div class="row" style="--c:${S[k][1]}"><div class="from"><div class="nm">${esc(f)}</div></div><div class="ar"><span>→</span></div><div class="to"><div class="nm">${esc(t)}</div><span class="chip">${S[k][0]}</span></div></div>`).join('');
+}
+
+function renderMigrate(){
+  $('mExp').textContent=fmt(st.exported);
+  $('mImp').textContent=fmt(st.imported);
+  $('mFail').textContent=fmt(st.failed);
+  $('mFailBox').classList.toggle('bad',st.failed>0);
+  const pct=st.imported?Math.round(st.moved.length/st.imported*1000)/10:0;
+  $('mPw').textContent=(st.moved.length&&pct<0.1?'<0.1':pct)+'%';
+  const t=TOTAL, mv=st.moved.length, wait=st.imported-mv;
+  $('mBar').innerHTML=`<i style="width:${mv/t*100}%;background:var(--slate)"></i><i style="width:${wait/t*100}%;background:color-mix(in srgb,var(--slate) 45%,transparent)"></i><i style="width:${st.failed/t*100}%;background:var(--red)"></i>`;
+  $('mKey').textContent=st.imported?`${fmt(mv)} password${mv===1?'':'s'} moved · ${fmt(wait)} waiting for first sign-in · ${fmt(st.failed)} failed`:st.exported?`${fmt(st.exported)} users ready to import`:'Nothing migrated yet.';
+  $('log').textContent=st.log.slice(-12).join('\n');
+  $('bExport').disabled=running||st.exported===TOTAL;
+  $('bDry').disabled=running||st.exported<TOTAL||st.imported>0;
+  $('bImport').disabled=running||!st.dry||st.imported>0;
+  $('bRetry').disabled=running||st.failed===0;
+  $('toSignin').disabled=st.imported===0;
+}
+
+function renderUsers(){
+  $('users').innerHTML=USERS.map(u=>{const m=st.moved.includes(u);return `<button type="button" class="user" data-user="${u}" aria-pressed="${u===st.user}"><span>${u}</span><span class="tag ${m?'moved':'pending'}">${m?'Password moved':'Pending'}</span></button>`}).join('');
+  $('email').value=st.user;
+}
+
+const log=m=>{st.log.push(`${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}  ${m}`);renderMigrate()};
+let running=false;
+async function job(fn){running=true;renderMigrate();try{await fn()}finally{running=false;render()}}
+
+$('bConnect').addEventListener('click',async()=>{
+  $('bConnect').disabled=true;
+  const lis=[...document.querySelectorAll('.tenant li')];
+  for(const li of lis){li.className='wait';await sleep(220);li.className='ok'}
+  st.connected=true;render();
+});
+
+$('bExport').addEventListener('click',()=>job(async()=>{
+  log('Export started: reading users from contosob2c (999 per page)');
+  for(let p=1;st.exported<TOTAL;p++){st.exported=Math.min(TOTAL,st.exported+999);if(p%4===0||st.exported===TOTAL)log(`Exported ${fmt(st.exported)} users`);else renderMigrate();await sleep(120)}
+  log(`Export finished: ${fmt(TOTAL)} users written to users.jsonl`);
+}));
+
+$('bDry').addEventListener('click',()=>job(async()=>{
+  log('Dry run: checking every user without creating anything');await sleep(700);
+  st.dry=true;log(`Dry run: would create ${fmt(TOTAL-FAILS)}, ${FAILS} would fail (sign-in name already used in External ID)`);
+}));
+
+$('bImport').addEventListener('click',()=>job(async()=>{
+  log('Import started: 6 parallel requests, Graph throttling handled automatically');
+  const target=TOTAL-FAILS;
+  while(st.imported<target){st.imported=Math.min(target,st.imported+417);st.failed=Math.round(FAILS*st.imported/target);if(st.imported%2085<417)log(`Created ${fmt(st.imported)} users`);else renderMigrate();await sleep(110)}
+  st.failed=FAILS;log(`Import finished: created ${fmt(st.imported)}, failed ${FAILS}. Re-run to retry failures.`);
+}));
+
+$('bRetry').addEventListener('click',()=>job(async()=>{
+  log(`Retrying ${st.failed} failed users`);await sleep(600);
+  const fixed=st.failed-6;st.imported+=fixed;st.failed=6;
+  log(`Retry: ${fixed} created after the duplicate accounts were merged; 6 still need manual review`);
+}));
+
+$('users').addEventListener('click',e=>{const b=e.target.closest('[data-user]');if(!b)return;st.user=b.dataset.user;$('pw').value='';$('loginErr').textContent='';resetFlow();renderUsers()});
+
+function resetFlow(){document.querySelectorAll('#flow div').forEach(d=>d.className='');$('flowResult').textContent='Waiting'}
+
+$('login').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=e.submitter||$('login').querySelector('button');btn.disabled=true;$('loginErr').textContent='';resetFlow();
+  const moved=st.moved.includes(st.user), ok=$('pw').value===PW;
+  const step=async(k,cls='on')=>{document.querySelector(`#flow [data-k=${k}]`).className=cls;await sleep(450)};
+  if(moved){
+    await step('ext');
+    $('flowResult').textContent=ok?'Signed in directly: password already in External ID':'Wrong password';
+    await step('done',ok?'on':'bad');
+    if(!ok)$('loginErr').textContent='Your password is incorrect.';
+  }else{
+    await step('ext');await step('fn');await step('b2c',ok?'on':'bad');
+    if(ok){st.moved.push(st.user);$('flowResult').textContent='Signed in. Password saved, flag cleared';await step('done')}
+    else{$('flowResult').textContent='Retry: B2C said the password is wrong';await step('done','bad');$('loginErr').textContent='The password you entered is incorrect. Please try again.'}
+  }
+  btn.disabled=false;$('pw').value='';render();
+});
+
+function report(){
+  const d=new Date().toLocaleString();
+  return [
+`Azure AD B2C to Entra External ID migration report`,
+`Generated ${d} (demo with sample data)`,``,
+`Source       contosob2c.onmicrosoft.com`,
+`Target       contosocustomers.onmicrosoft.com`,``,
+`USERS`,
+`Exported               ${fmt(st.exported)}`,
+`Created in External ID ${fmt(st.imported)}`,
+`Failed                 ${fmt(st.failed)}`,
+`Passwords moved        ${fmt(st.moved.length)} (rest move at first sign-in)`,``,
+`POLICIES (B2C_1A_SignUpOrSignin)`,
+...POLICY.map(([f,t,k])=>`[${S[k][0]}] ${f} -> ${t}`),``,
+`DECISIONS NEEDED`,
+`- Age gating: no External ID equivalent; enforce in the app`,
+`- PartnerCo custom OIDC provider: not supported; confirm replacement`,``,
+`Not every number here is real: this is a product demo.`].join('\n');
+}
+
+$('bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(report());$('bCopy').textContent='Copied'}catch{$('bCopy').textContent='Copy blocked'}setTimeout(()=>$('bCopy').textContent='Copy report',1600)});
+$('bReset').addEventListener('click',()=>{st=fresh();resetFlow();go('connect')});
+
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);$('steps').scrollIntoView({behavior:'smooth'})}});
+$('bStart').addEventListener('click',()=>{go('connect');$('steps').scrollIntoView({behavior:'smooth'})});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.some(x=>x[0]===v)&&v!==st.view){st.view=v;render()}});
+
+renderPolicy();
+const h=null;
+const start=d=>{if(d&&d.view)st={...fresh(),...d};const v=location.hash.slice(1);if(VIEWS.some(x=>x[0]===v))st.view=v;render()};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
